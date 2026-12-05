@@ -1,0 +1,79 @@
+\chapter{GIỚI THIỆU TỔNG QUAN VỀ HỆ THỐNG}
+\label{ch:tongquan}
+
+\section{Cấp liệu và cân định lượng trong sản xuất cà phê}
+\subsection{Vị trí của công đoạn cân định lượng}
+Cà phê rang xay đi qua các công đoạn chính như Hình~\ref{fig:daychuyen}. Sau khi xay, bột được chứa trong phễu, sau đó được chia thành từng phần có khối lượng bằng nhau rồi đóng vào gói, hộp hoặc viên nén. Công đoạn \textit{cấp liệu và cân định lượng} nằm giữa xay và đóng gói. Đây là công đoạn quyết định khối lượng tịnh của sản phẩm, đồng thời quyết định nhịp của cả dây chuyền đóng gói phía sau.
+
+\begin{figure}[htbp]\centering
+\includegraphics{day_chuyen.pdf}
+\caption{Vị trí của công đoạn cân định lượng trong dây chuyền cà phê rang xay}\label{fig:daychuyen}
+\end{figure}
+
+Đề tài mô phỏng công đoạn này ở quy mô nhỏ: bao bì là cốc, mức cân khoảng 5--20~g, tương đương lượng bột cho một lần pha.
+
+\subsection{Đặc điểm của bột cà phê ảnh hưởng tới việc cấp liệu}
+Khác với chất lỏng hay hạt lớn, bột cà phê không chảy đều. Ba tính chất sau ảnh hưởng trực tiếp tới thiết kế.
+
+\textbf{Khối lượng riêng đổ đống thay đổi.} Kết quả đo trên cà phê Arabica xay mịn cho thấy khối lượng riêng đổ đống khoảng 0,39~g/cm\textsuperscript{3} khi rang nhạt, 0,33~g/cm\textsuperscript{3} khi rang vừa và 0,28~g/cm\textsuperscript{3} khi rang đậm~\cite{scielo}. Như vậy cùng một thể tích bột, khối lượng có thể chênh nhau gần 30\% chỉ do mức rang. Đây là lý do chính khiến việc chia bột theo thể tích khó đạt độ chính xác cao.
+
+\textbf{Bột có tính dính.} Cũng theo nghiên cứu trên, bột cà phê xay mịn có khả năng chảy yếu và độ dính trung bình~\cite{scielo}. Bột dính dễ tạo \textit{vòm} ở cửa ra của phễu: các hạt tựa vào nhau thành một cái vòm đỡ phần bột phía trên, làm bột ngừng chảy dù phễu còn đầy. Cửa ra càng nhỏ, bột càng mịn và càng ẩm thì càng dễ tạo vòm.
+
+\textbf{Bột rơi có độ trễ.} Khi cơ cấu cấp liệu dừng, phần bột đang rơi và phần bột nằm ở mép cửa xả vẫn tiếp tục rơi vào cốc. Lượng này gọi là \textit{lượng rơi thêm} và phải được bù trong thuật toán điều khiển.
+
+\section{Các phương pháp cấp liệu}
+Cơ cấu cấp liệu có nhiệm vụ lấy bột từ phễu và đưa xuống bao bì với lưu lượng điều khiển được. Một số cơ cấu thường gặp gồm:
+
+\begin{itemize}
+\item \textbf{Van xả, cửa gạt:} bột rơi tự do nhờ trọng lượng, lưu lượng phụ thuộc độ mở cửa. Cấu tạo đơn giản nhưng khó điều chỉnh lưu lượng nhỏ, phù hợp với hạt rời, chảy tốt.
+\item \textbf{Máng rung:} bột di chuyển trên máng nhờ rung động, lưu lượng chỉnh bằng biên độ rung. Phù hợp với hạt và vật liệu giòn; rung động có thể truyền sang bộ phận cân.
+\item \textbf{Băng tải:} phù hợp lưu lượng lớn, liên tục; kích thước lớn so với mô hình để bàn.
+\item \textbf{Van quay (van sao):} bột được chia vào các khoang của rôto, mỗi vòng quay xả ra một thể tích gần như cố định.
+\item \textbf{Trục vít:} cánh vít quay trong ống, đẩy bột dọc trục. Lưu lượng gần tỉ lệ với tốc độ quay, có thể chạy nhanh, chạy chậm hoặc đảo chiều; buồng vít kín nên ít bụi.
+\end{itemize}
+
+\section{Các phương pháp định lượng}
+\subsection{Định lượng theo thể tích và theo khối lượng}
+\textbf{Định lượng theo thể tích} coi khối lượng tỉ lệ với số vòng quay của vít hoặc với thể tích cốc đong. Hệ thống không cần cân nên rẻ và nhanh, nhưng sai số tăng khi khối lượng riêng của bột thay đổi. Một bộ cấp liệu theo thể tích thiết kế tốt có thể đạt sai số lưu lượng khoảng $\pm2\%$~\cite{liw}, với điều kiện bột đồng đều.
+
+\textbf{Định lượng theo khối lượng} dùng cảm biến đo trực tiếp khối lượng và phản hồi về bộ điều khiển. Sai số không phụ thuộc vào khối lượng riêng của bột mà phụ thuộc chủ yếu vào chất lượng phép cân và thời điểm dừng cấp liệu. Phương pháp này có hai cách bố trí cảm biến, thể hiện ở Hình~\ref{fig:haicach}.
+
+\begin{figure}[htbp]\centering
+\includegraphics{hai_cach_can.pdf}
+\caption{Hai cách bố trí cảm biến khối lượng}\label{fig:haicach}
+\end{figure}
+
+\subsection{Cân theo khối lượng tăng}
+Loadcell đặt dưới cốc (Hình~\ref{fig:haicach}a). Trước khi rót, bộ điều khiển trừ khối lượng cốc rỗng, sau đó rót tới khi khối lượng tăng thêm bằng mức đặt. Phép cân trực tiếp và dễ hiểu, tải trên loadcell nhỏ nên có thể chọn loadcell dải thấp. Nhược điểm là mỗi lần cân phải đặt cốc đúng lên mặt cân và tách hẳn cốc khỏi cơ cấu vận chuyển; cốc chạm vào thành dẫn hướng sẽ làm sai số đo.
+
+\subsection{Cân theo khối lượng giảm}
+Toàn bộ bộ cấp liệu, gồm phễu, bột, trục vít và động cơ, được treo trên loadcell (Hình~\ref{fig:haicach}b). Gọi $W_0$ là khối lượng đo được trước khi rót và $W(t)$ là khối lượng ở thời điểm $t$, lượng bột đã rời khỏi bộ cấp liệu là
+\begin{equation}
+m(t)=W_0-W(t).\label{eq:liw}
+\end{equation}
+
+Khối lượng của phễu, động cơ và phần bột bám trên vít đều bị triệt tiêu trong phép trừ nên không gây sai số. Cốc không tham gia vào phép cân, do đó cơ cấu chuyển cốc được thiết kế tự do. Khi chọn đúng thiết bị, bộ cấp liệu loại này có thể đạt sai số lưu lượng tới $\pm0{,}25\%$ trong công nghiệp~\cite{liw}. Đổi lại, phương pháp có hai hạn chế: loadcell phải mang cả khối lượng của bộ cấp liệu, lớn hơn nhiều lần khối lượng cần cân, và không cân được trong lúc đang châm thêm bột vào phễu.
+
+\section{Nguyên lý đo khối lượng bằng loadcell}
+Loadcell dạng thanh là một dầm kim loại bị khoét ở giữa để tập trung biến dạng. Trên dầm dán bốn điện trở biến dạng: khi có tải, hai điện trở bị kéo và hai điện trở bị nén~\cite{beckhoff}. Bốn điện trở này mắc thành cầu Wheatstone như Hình~\ref{fig:cau}.
+
+\begin{figure}[htbp]\centering
+\includegraphics{cau_wheatstone.pdf}
+\caption{Cầu Wheatstone trong loadcell}\label{fig:cau}
+\end{figure}
+
+Khi không tải, cầu cân bằng và điện áp ra bằng 0. Khi có tải, điện áp ra của cầu là
+\begin{equation}
+U_S=U_E\,\frac{\Delta R}{R}=U_E\,S\,\frac{W}{W_{\max}},\label{eq:cau}
+\end{equation}
+trong đó $U_E$ là điện áp nuôi cầu, $S$ là độ nhạy ghi trên loadcell (mV/V), $W$ là tải và $W_{\max}$ là tải định mức. Ví dụ với độ nhạy 2~mV/V và điện áp nuôi 10~V, loadcell chỉ cho 20~mV ở tải định mức~\cite{beckhoff}. Tín hiệu này quá nhỏ để đưa thẳng vào PLC nên bắt buộc phải có mạch khuếch đại. Ngoài độ nhạy, khi dùng loadcell cần quan tâm tới độ lệch điểm không, độ phi tuyến, mức quá tải cho phép và ảnh hưởng của nhiệt độ~\cite{ti}. Độ lệch điểm không và độ nhạy được khử bằng hiệu chuẩn; ảnh hưởng của nhiệt độ lên điểm không là thành phần thay đổi chậm nên gần như bị triệt tiêu khi lấy hiệu hai lần cân cách nhau vài giây.
+
+\section{Điều khiển và giám sát trong hệ thống cân định lượng}
+\subsection{Bộ điều khiển}
+Một hệ thống cân định lượng cần đọc tín hiệu cân, điều khiển động cơ cấp liệu, xử lý trình tự và cảnh báo lỗi. Với mô hình nhỏ có thể dùng vi điều khiển, rẻ và linh hoạt nhưng phải tự thiết kế mạch bảo vệ ngõ vào, ngõ ra. Trong nhà máy, PLC được dùng phổ biến vì chịu được môi trường công nghiệp, có ngõ vào ra 24~V cách ly, dễ thay thế và có công cụ lập trình, giám sát chuẩn.
+
+\subsection{Giao diện giám sát}
+Giao diện giám sát cho phép người vận hành đặt khối lượng, chạy hoặc dừng máy, xem khối lượng đang rót, số cốc đã làm và các cảnh báo. Với PLC Siemens, phần mềm WinCC nằm chung trong TIA Portal nên giao diện dùng trực tiếp các biến của PLC qua mạng PROFINET.
+
+\section{Kết luận chương 1}
+Chương 1 đã trình bày vị trí của công đoạn cân định lượng, các tính chất của bột cà phê ảnh hưởng tới việc cấp liệu, các phương pháp cấp liệu và định lượng thường gặp, và nguyên lý đo khối lượng bằng loadcell. Khối lượng riêng của bột thay đổi nhiều nên cần định lượng theo khối lượng; bột dính và rơi trễ nên thuật toán phải có bước rót chậm, bù lượng rơi thêm và chống kẹt. Đây là cơ sở để phân tích yêu cầu và chọn phương án ở Chương 2.

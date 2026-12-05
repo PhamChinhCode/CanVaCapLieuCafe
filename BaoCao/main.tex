@@ -1,0 +1,26 @@
+% Biên dịch bằng XeLaTeX (Overleaf: Menu > Compiler > XeLaTeX) hoặc: tectonic main.tex
+\documentclass[a4paper,12pt,oneside]{report}
+\input{dinh_dang}
+
+\begin{document}
+\input{chuong/00_bia}
+\pagenumbering{roman}
+\setcounter{page}{1}
+\input{chuong/01_phan_dau}
+
+\mucluc
+\input{chuong/02_viet_tat}
+\danhmucbang
+\danhmuchinh
+
+\clearpage
+\pagenumbering{arabic}
+\input{chuong/03_mo_dau}
+\input{chuong/chuong1}
+\input{chuong/chuong2}
+\input{chuong/chuong3}
+\input{chuong/chuong4}
+\input{chuong/ket_luan}
+\input{chuong/tai_lieu}
+\input{chuong/phu_luc}
+\end{document}

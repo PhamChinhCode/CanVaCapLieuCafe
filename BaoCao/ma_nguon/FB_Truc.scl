@@ -1,0 +1,59 @@
+// Gọi các lệnh chuyển động cho hai trục "Truc_Dia" (PTO1)
+// và "Truc_Vit" (PTO2), đơn vị độ.
+FUNCTION_BLOCK "FB_Truc"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR_INPUT
+      bChoPhep : Bool;
+      bXoaLoi : Bool;
+      rVanTocVit : Real;     // độ/s; dương: rót, âm: lùi, 0: dừng
+      bDiaTimGoc : Bool;     // quay chậm liên tục để tìm gốc
+      bDiaBuoc : Bool;       // quay đi một góc rGocDia
+      bDungDia : Bool;
+      rGocDia : Real;
+      rVanTocDia : Real;
+   END_VAR
+   VAR_OUTPUT
+      bSanSang : Bool;
+      bDiaXong : Bool;
+      bDiaDung : Bool;
+      bVitDung : Bool;
+      bLoi : Bool;
+   END_VAR
+   VAR
+      mcNguonDia : MC_Power;
+      mcNguonVit : MC_Power;
+      mcXoaDia : MC_Reset;
+      mcXoaVit : MC_Reset;
+      mcDiaLienTuc : MC_MoveVelocity;
+      mcDiaBuoc : MC_MoveRelative;
+      mcDiaDung : MC_Halt;
+      mcVitQuay : MC_MoveVelocity;
+      mcVitDung : MC_Halt;
+      rVitCu : Real;
+   END_VAR
+BEGIN
+   #mcNguonDia(Axis := "Truc_Dia", Enable := #bChoPhep, StopMode := 0);
+   #mcNguonVit(Axis := "Truc_Vit", Enable := #bChoPhep, StopMode := 0);
+   #mcXoaDia(Axis := "Truc_Dia", Execute := #bXoaLoi);
+   #mcXoaVit(Axis := "Truc_Vit", Execute := #bXoaLoi);
+
+   // Đĩa quay
+   #mcDiaLienTuc(Axis := "Truc_Dia", Execute := #bDiaTimGoc, Velocity := #rVanTocDia);
+   #mcDiaBuoc(Axis := "Truc_Dia", Execute := #bDiaBuoc,
+              Distance := #rGocDia, Velocity := #rVanTocDia);
+   #mcDiaDung(Axis := "Truc_Dia", Execute := #bDungDia);
+
+   // Trục vít: khi tốc độ đặt đổi, Execute về 0 một chu kỳ quét
+   // để tạo sườn lên mới
+   #mcVitQuay(Axis := "Truc_Vit", Velocity := #rVanTocVit,
+              Execute := #rVanTocVit <> 0.0 AND #rVanTocVit = #rVitCu);
+   #mcVitDung(Axis := "Truc_Vit", Execute := #rVanTocVit = 0.0);
+   #rVitCu := #rVanTocVit;
+
+   #bSanSang := #mcNguonDia.Status AND #mcNguonVit.Status;
+   #bDiaXong := #mcDiaBuoc.Done;
+   #bDiaDung := "Truc_Dia".StatusBits.Standstill;
+   #bVitDung := "Truc_Vit".StatusBits.Standstill;
+   #bLoi := "Truc_Dia".StatusBits.Error OR "Truc_Vit".StatusBits.Error;
+END_FUNCTION_BLOCK

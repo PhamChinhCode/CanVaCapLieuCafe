@@ -1,0 +1,305 @@
+\chapter{PHÂN TÍCH YÊU CẦU CỦA HỆ THỐNG VÀ CHỌN THIẾT BỊ SỬ DỤNG}
+\label{ch:yeucau}
+
+\section{Mô tả bài toán và quy trình công nghệ}
+\label{sec:quytrinh}
+Hệ thống nhận cốc rỗng, rót vào mỗi cốc một lượng bột cà phê bằng mức đặt, rồi đưa cốc ra khay chứa. Một chu kỳ gồm các công đoạn trong Hình~\ref{fig:quytrinh}.
+
+\begin{figure}[htbp]\centering
+\includegraphics{quy_trinh.pdf}
+\caption{Quy trình công nghệ của mô hình}\label{fig:quytrinh}
+\end{figure}
+
+Từ quy trình trên, các yêu cầu điều khiển được xác định như sau:
+\begin{itemize}
+\item Chỉ rót khi đĩa đã dừng đúng trạm và có cốc bên dưới cửa xả.
+\item Chỉ quay đĩa khi trục vít đã dừng và bột đã ngừng rơi.
+\item Có chế độ tự động và chế độ thủ công để thử từng cơ cấu.
+\item Cài đặt được khối lượng đặt và các thông số rót từ giao diện WinCC.
+\item Phát hiện và báo các lỗi: đĩa trượt bước, hết cốc, hết bột hoặc tắc bột, khay đầy, mất tín hiệu cân.
+\end{itemize}
+
+\section{Yêu cầu kỹ thuật}
+Đề cương yêu cầu xác định dải khối lượng, độ chính xác, năng suất, nguồn điện, cảm biến, cơ cấu chấp hành và bộ điều khiển. Các chỉ tiêu được đặt ra ở Bảng~\ref{tab:yeucau}. Dải khối lượng được giới hạn bởi dung tích cốc: cốc có đường kính trong 46,8~mm, sâu 52~mm, dung tích khoảng 89~cm\textsuperscript{3}, chứa được tối đa khoảng 34~g bột ở khối lượng riêng 0,38~g/cm\textsuperscript{3}. Mức lớn nhất được chọn là 20~g để mặt bột còn cách xa miệng cốc.
+
+\begin{table}[htbp]\caption{Yêu cầu kỹ thuật của mô hình}\label{tab:yeucau}
+\begin{tabularx}{\textwidth}{|C{1cm}|P{5.2cm}|L|}
+\hline\textbf{STT}&\textbf{Chỉ tiêu}&\textbf{Yêu cầu}\\\hline
+1&Vật liệu&Bột cà phê rang xay vừa hoặc thô, khô, tơi\\\hline
+2&Khối lượng đặt&5--20~g, bước đặt 0,1~g\\\hline
+3&Sai số cho phép&$\pm0{,}5$~g mỗi cốc\\\hline
+4&Năng suất&Không dưới 6 cốc/phút ở mức 10~g\\\hline
+5&Lượng bột trong phễu&Tối đa khoảng 155~g\\\hline
+6&Nguồn điện&220~V AC, 50~Hz; mạch điều khiển 24~V DC\\\hline
+7&Cảm biến&Khối lượng bột, vị trí đĩa, có cốc tại trạm rót\\\hline
+8&Cơ cấu chấp hành&Đĩa quay chia bước 90°; trục vít điều chỉnh được tốc độ, đảo chiều được\\\hline
+9&Bộ điều khiển&PLC Siemens S7-1200, lập trình trên TIA Portal\\\hline
+10&Giám sát&Giao diện WinCC: cài đặt, điều khiển, hiển thị, cảnh báo\\\hline
+11&Kích thước&Tấm đế không quá $1500\times400$~mm\\\hline
+\end{tabularx}
+\end{table}
+
+\section{Phân tích và lựa chọn phương án}
+\subsection{Phương án cấp liệu}
+Bảng~\ref{tab:pacl} so sánh ba cơ cấu có thể chế tạo ở kích thước nhỏ.
+
+\begin{table}[htbp]\caption{So sánh các phương án cấp liệu}\label{tab:pacl}
+\begin{tabularx}{\textwidth}{|P{3.4cm}|L|L|L|}
+\hline\textbf{Tiêu chí}&\textbf{Van xả rơi tự do}&\textbf{Máng rung}&\textbf{Trục vít}\\\hline
+Điều chỉnh lưu lượng&Khó ở lưu lượng nhỏ&Được, theo biên độ rung&Được, gần tỉ lệ với tốc độ quay\\\hline
+Với bột dính&Dễ tạo vòm, tắc&Bột dễ bết trên máng&Vít chủ động kéo bột, có thể đảo chiều để phá vòm\\\hline
+Ảnh hưởng tới phép cân&Nhỏ&Rung truyền sang loadcell&Nhỏ khi quay chậm\\\hline
+Độ kín, bụi&Trung bình&Hở&Kín\\\hline
+Chế tạo&Đơn giản&Cần bộ tạo rung&Trung bình\\\hline
+\end{tabularx}
+\end{table}
+
+\textbf{Kết luận:} chọn cấp liệu bằng trục vít, dẫn động bằng động cơ bước. Động cơ bước cho phép đặt tốc độ và đếm số vòng quay chính xác mà không cần encoder, thuận lợi cho việc rót hai cấp tốc độ và phát hiện kẹt theo số vòng.
+
+\subsection{Phương pháp cân định lượng}
+Hai phương pháp cân đã nêu ở Chương~\ref{ch:tongquan} được so sánh trong Bảng~\ref{tab:pacan}.
+
+\begin{table}[htbp]\caption{So sánh hai phương pháp cân}\label{tab:pacan}
+\begin{tabularx}{\textwidth}{|P{3.6cm}|L|L|}
+\hline\textbf{Tiêu chí}&\textbf{Cân trên cốc (khối lượng tăng)}&\textbf{Cân bộ cấp liệu (khối lượng giảm)}\\\hline
+Tải trên loadcell&Nhỏ: cốc và bột&Lớn: bộ cấp liệu và bột, khoảng 690--810~g\\\hline
+Dải loadcell&100--200~g&1~kg\\\hline
+Cơ cấu chuyển cốc&Phức tạp: phải nâng hoặc tách cốc khỏi đĩa ở mỗi lần cân&Đơn giản: cốc nằm yên trong hốc đĩa\\\hline
+Sai số do cốc chạm thành&Có&Không\\\hline
+Khối lượng cốc&Phải trừ ở từng cốc&Không liên quan\\\hline
+Kiểm tra lượng bột còn lại&Không&Có, đọc trực tiếp từ cân\\\hline
+Châm bột khi đang cân&Được&Không được\\\hline
+\end{tabularx}
+\end{table}
+
+\textbf{Kết luận:} chọn cân theo khối lượng giảm. Với cơ cấu đĩa quay, phương án này bỏ được cơ cấu tách cốc, là phần khó chế tạo và dễ gây sai số nhất. Cái giá phải trả là dải loadcell lớn hơn, nên mạch xử lý tín hiệu phải trừ bớt phần khối lượng không đổi của bộ cấp liệu; vấn đề này được tính ở mục~\ref{sec:tinhcan}.
+
+\subsection{Cơ cấu vận chuyển cốc}
+Băng tải thẳng cần thêm cơ cấu chặn cốc và chiếm nhiều chiều dài. Đĩa quay bốn hốc gọn hơn và định vị cốc bằng chính hốc đĩa: mỗi bước 90° đồng thời nạp một cốc mới, đưa một cốc tới trạm rót và đẩy một cốc ra máng. Vì vậy mô hình dùng đĩa quay, dẫn động trực tiếp bằng động cơ bước. Máng vào và máng ra đặt nghiêng để cốc tự trượt, không cần thêm động cơ.
+
+\subsection{Cảm biến vị trí đĩa}
+Động cơ bước chạy vòng hở nên cần một tín hiệu xác nhận đĩa dừng đúng trạm. Cảm biến quang chiếu vào đĩa dễ bị ảnh hưởng bởi bụi bột và cốc đi ngang qua. Công tắc hành trình có con lăn tì vào cam trên moay-ơ đĩa làm việc độc lập với ánh sáng, là tiếp điểm khô nên nối thẳng được vào ngõ vào 24~V của PLC. Mô hình dùng công tắc hành trình cho vị trí đĩa và một cảm biến hồng ngoại để phát hiện cốc.
+
+\subsection{Phương án điều khiển và đọc tín hiệu cân}
+Đề tài yêu cầu dùng PLC S7-1200. Có ba cách đưa tín hiệu cân vào PLC, so sánh ở Bảng~\ref{tab:padoc}.
+
+\begin{table}[htbp]\caption{Các cách đưa tín hiệu cân vào PLC S7-1200}\label{tab:padoc}
+\begin{tabularx}{\textwidth}{|P{4.4cm}|L|L|}
+\hline\textbf{Phương án}&\textbf{Ưu điểm}&\textbf{Nhược điểm}\\\hline
+Module cân chuyên dụng (ví dụ SIWAREX)&Độ phân giải và độ ổn định cao, có sẵn chức năng cân&Giá cao so với mô hình\\\hline
+Bộ chuyển đổi truyền số RS485&Giữ nguyên độ phân giải của ADC, không trôi trên đường truyền&Cần thêm module truyền thông RS485 cho PLC\\\hline
+Module khuếch đại ra 0--10~V&Dùng ngay ngõ vào tương tự có sẵn của CPU, dây nối đơn giản&Bị giới hạn bởi độ phân giải 10 bit của ngõ vào tương tự\\\hline
+\end{tabularx}
+\end{table}
+
+\textbf{Kết luận:} chọn module tự thiết kế xuất 0--10~V vào ngõ vào tương tự AI~0 của CPU vì không cần thêm module mở rộng cho PLC. Để khắc phục giới hạn 10 bit, module chỉ trải phần khối lượng bột có ích lên thang 0--10~V.
+
+\section{Sơ đồ khối hệ thống}
+Sơ đồ khối của hệ thống thể hiện ở Hình~\ref{fig:sodokhoi}.
+
+\begin{figure}[htbp]\centering
+\includegraphics{so_do_khoi.pdf}
+\caption{Sơ đồ khối của hệ thống}\label{fig:sodokhoi}
+\end{figure}
+
+\begin{itemize}
+\item \textbf{Khối cảm biến} gồm loadcell và module xử lý tín hiệu cân, công tắc hành trình báo vị trí đĩa, cảm biến hồng ngoại báo cốc và hai nút nhấn.
+\item \textbf{Khối điều khiển} là PLC, nhận tín hiệu cảm biến, thực hiện trình tự, tính toán khối lượng và phát xung cho hai driver.
+\item \textbf{Khối chấp hành} gồm hai bộ driver -- động cơ bước dẫn động đĩa quay và trục vít.
+\item \textbf{Khối giám sát} là giao diện WinCC chạy trên máy tính, kết nối PLC qua cáp Ethernet.
+\item \textbf{Khối nguồn} đổi 220~V AC thành 24~V DC cho PLC, driver và các module.
+\end{itemize}
+
+\section{Tính toán}
+\subsection{Lưu lượng của trục vít}
+\label{sec:tinhvit}
+Trục vít sử dụng là chi tiết có sẵn, đường kính ngoài $D=35{,}5$~mm (đo bằng thước kẹp), đường kính lõi $d=9{,}8$~mm và bước vít $s=23{,}7$~mm (ước lượng từ ảnh). Khối lượng bột đẩy ra sau mỗi vòng quay là~\cite{vit}
+\begin{equation}
+q=\frac{\pi}{4}\,(D^2-d^2)\,s\,\rho\,\varphi,\label{eq:vit}
+\end{equation}
+với $\rho$ là khối lượng riêng đổ đống và $\varphi$ là hệ số điền đầy. Thể tích lý thuyết mỗi vòng là
+\[\frac{\pi}{4}(3{,}55^2-0{,}98^2)\times2{,}37\approx21{,}7\ \text{cm}^3.\]
+
+Với $\rho=0{,}38$~g/cm\textsuperscript{3}, nếu vít đầy hoàn toàn thì $q\approx8{,}2$~g/vòng. Trong mô phỏng ở Chương~\ref{ch:thunghiem}, ba cốc cộng lại nhận 31,56~g sau 8,4 vòng, tức $q\approx3{,}76$~g/vòng, tương ứng $\varphi\approx0{,}46$. Lấy giá trị này để tính tiếp:
+\begin{itemize}
+\item Rót nhanh ở 60~vòng/phút: lưu lượng $\approx3{,}76$~g/s.
+\item Rót chậm ở 18~vòng/phút: lưu lượng $\approx1{,}13$~g/s.
+\end{itemize}
+
+\subsection{Thời gian một chu kỳ và năng suất}
+Với mức đặt $m_{\text{đ}}$, máy rót nhanh tới khi còn thiếu 3~g, rót chậm tới khi còn thiếu lượng bù 0,9~g rồi dừng. Thời gian rót là
+\begin{equation}
+t_r=\frac{m_{\text{đ}}-3}{3{,}76}+\frac{3-0{,}9}{1{,}13}\ \text{(s)}.\label{eq:trot}
+\end{equation}
+Thời gian một chu kỳ gồm thời gian quay đĩa 1,6~s, chờ ổn định trước khi rót 0,5~s, thời gian rót và chờ ổn định sau khi rót 0,8~s:
+\begin{equation}
+t_{ck}=1{,}6+0{,}5+t_r+0{,}8=t_r+2{,}9\ \text{(s)}.
+\end{equation}
+Kết quả tính cho bốn mức đặt ghi ở Bảng~\ref{tab:nangsuat}.
+
+\begin{table}[htbp]\centering\caption{Thời gian chu kỳ và năng suất tính toán}\label{tab:nangsuat}
+\begin{tabular}{|c|c|c|c|}
+\hline\textbf{Mức đặt (g)}&\textbf{Thời gian rót (s)}&\textbf{Chu kỳ (s)}&\textbf{Năng suất (cốc/phút)}\\\hline
+5&2,4&5,3&11,3\\\hline 10&3,7&6,6&9,1\\\hline 15&5,0&7,9&7,5\\\hline 20&6,4&9,3&6,5\\\hline
+\end{tabular}
+\end{table}
+
+Năng suất tính toán ở mức 10~g là khoảng 9 cốc/phút, lớn hơn yêu cầu 6 cốc/phút. Đây là năng suất khi cốc được cấp liên tục; trên mô hình, khay chỉ chứa 3 cốc nên phải lấy cốc ra sau mỗi 3 cốc.
+
+\subsection{Động cơ đĩa quay}
+\label{sec:tinhdia}
+Đĩa quay góc $\theta=90^\circ$ trong thời gian $T=1{,}6$~s theo đồ thị tốc độ hình thang, thời gian tăng tốc và giảm tốc $t_a=0{,}4$~s. Tốc độ lớn nhất và gia tốc góc là
+\begin{equation}
+\omega=\frac{\theta}{T-t_a}=\frac{90}{1{,}2}=75\ \text{°/s},\qquad
+\varepsilon=\frac{\omega}{t_a}=\frac{75}{0{,}4}=187{,}5\ \text{°/s}^2\approx3{,}27\ \text{rad/s}^2.
+\end{equation}
+
+Đĩa bằng nhựa in, bán kính 85~mm, dày 8~mm. Nếu coi là đĩa đặc, khối lượng không quá 0,225~kg và mô-men quán tính $J_1=\tfrac12\times0{,}225\times0{,}085^2\approx8{,}1\times10^{-4}$~kg·m\textsuperscript{2}. Bốn cốc, mỗi cốc khoảng 0,035~kg kể cả bột, cách tâm 68~mm, có $J_2=4\times0{,}035\times0{,}068^2\approx6{,}5\times10^{-4}$~kg·m\textsuperscript{2}. Mô-men động là
+\begin{equation}
+M_{\text{đ}}=(J_1+J_2)\,\varepsilon\approx1{,}46\times10^{-3}\times3{,}27\approx0{,}005\ \text{N·m}.
+\end{equation}
+
+Mô-men cản do cốc trượt trên sàn và trên thanh dẫn lấy từ mô phỏng là khoảng 0,033~N·m. Tổng mô-men cần thiết khoảng 0,04~N·m. Động cơ NEMA~17 có mô-men giữ từ 0,4~N·m, gấp khoảng 10 lần, đủ dự phòng cho ma sát thực tế và cho việc mô-men giảm khi quay.
+
+\subsection{Tần số xung điều khiển}
+Động cơ bước 1,8° có 200 bước/vòng. Đặt driver ở chế độ vi bước 8 cho $N=1600$~xung/vòng. Số xung cho một bước đĩa 90° là $1600/4=400$~xung. Tần số xung ở tốc độ $\omega$ (°/s) là $f=N\omega/360$:
+\begin{itemize}
+\item Đĩa quay, 75~°/s: $f\approx333$~Hz.
+\item Trục vít rót nhanh, 60~vòng/phút = 360~°/s: $f=1600$~Hz.
+\item Trục vít rót chậm, 18~vòng/phút = 108~°/s: $f=480$~Hz.
+\end{itemize}
+Các giá trị này rất nhỏ so với tần số phát xung tối đa 100~kHz của ngõ ra Q0.0 và Q0.2 trên CPU 1214C DC/DC/DC~\cite{s71200}. Độ phân giải góc là $360/1600=0{,}225^\circ$; trên vòng tròn tâm cốc bán kính 68~mm, mỗi xung ứng với khoảng 0,27~mm.
+
+\subsection{Tải trên loadcell và độ phân giải phép cân}
+\label{sec:tinhcan}
+Khối lượng treo trên loadcell được ước tính từ mô hình 3D (Bảng~\ref{tab:tai}). Tổng tải lớn nhất khoảng 810~g, bằng 81\% tải định mức của loadcell 1~kg, nên chọn loadcell 1~kg là phù hợp. Một vít chặn đặt cách đáy loadcell khoảng 0,3~mm để bảo vệ khi bị ấn mạnh từ trên xuống.
+
+\begin{table}[htbp]\centering\caption{Khối lượng treo trên loadcell (ước tính)}\label{tab:tai}
+\begin{tabular}{|l|c|}
+\hline\textbf{Thành phần}&\textbf{Khối lượng (g)}\\\hline
+Bộ cấp liệu rỗng, gồm động cơ khoảng 280~g&530--650\\\hline
+Bột trong phễu đầy&khoảng 155\\\hline
+\textbf{Tổng}&\textbf{khoảng 690--810}\\\hline
+\end{tabular}
+\end{table}
+
+Ngõ vào tương tự của CPU 1214C có độ phân giải 10 bit, dải 0--10~V ứng với giá trị số 0--27648~\cite{s71200}. Số nấc phân biệt được là $2^{10}=1024$. Nếu cho 10~V ứng với cả dải 1000~g, mỗi nấc là
+\[\frac{1000}{1024}\approx0{,}98\ \text{g},\]
+quá thô so với sai số cho phép 0,5~g. Trong khi đó phần khối lượng thực sự thay đổi chỉ là khối lượng bột, tối đa khoảng 155~g. Vì vậy module xử lý phải trừ sẵn khối lượng bộ cấp liệu rỗng và chỉ trải $W_m=200$~g lên thang 0--10~V:
+\begin{equation}
+\Delta W=\frac{200}{1024}\approx0{,}195\ \text{g/nấc},\qquad
+W=\frac{200}{27648}\,N_{AI}\ \text{(g)},\label{eq:quydoi}
+\end{equation}
+với $N_{AI}$ là giá trị đọc từ ngõ vào tương tự. Mỗi nấc bằng 2\% của mức cân 10~g, nhỏ hơn sai số cho phép nên chấp nhận được, nhưng vẫn là một trong những nguồn sai số lớn nhất của hệ thống. Lấy trung bình nhiều mẫu giúp giảm nhiễu; hướng nâng độ phân giải được nêu trong phần kiến nghị.
+
+Sai số của ngõ vào tương tự theo tài liệu là 3,0\% toàn thang ở 25~°C~\cite{s71200}, tương ứng 6~g trên thang 200~g. Thành phần lệch điểm không của sai số này bị triệt tiêu khi lấy hiệu $W_0-W$; thành phần sai độ dốc được khử bằng hiệu chuẩn với quả cân.
+
+\subsection{Công suất nguồn 24 V}
+\label{sec:tinhnguon}
+Dòng tiêu thụ ở Bảng~\ref{tab:dong} được ước tính theo hướng bất lợi: coi dòng lấy từ nguồn 24~V bằng dòng pha đặt trên driver (thực tế nhỏ hơn vì driver điều khiển dòng kiểu băm xung). Driver tự giảm một nửa dòng khi động cơ đứng yên~\cite{tb6600}, và chương trình không cho hai động cơ quay cùng lúc.
+
+\begin{table}[htbp]\centering\caption{Ước tính dòng tiêu thụ ở nguồn 24 V}\label{tab:dong}
+\begin{tabular}{|l|c|}
+\hline\textbf{Phụ tải}&\textbf{Dòng (A)}\\\hline
+CPU 1214C DC/DC/DC, không module mở rộng~\cite{s71200}&0,50\\\hline
+Driver có động cơ đang quay, đặt 1,5~A&1,50\\\hline
+Driver có động cơ đứng yên, nửa dòng&0,75\\\hline
+Module cân, mạch chuyển mức, cảm biến, đèn&khoảng 0,15\\\hline
+\textbf{Tổng}&\textbf{khoảng 2,90}\\\hline
+\end{tabular}
+\end{table}
+
+Nguồn 24~V -- 3~A đáp ứng được với điều kiện hai động cơ không chạy đồng thời. Điều kiện này cũng là yêu cầu công nghệ nên được khóa liên động trong chương trình.
+
+\subsection{Điện trở hạn dòng cho ngõ vào driver}
+Ngõ ra của PLC ở mức 24~V, còn ngõ vào của driver là opto thiết kế cho 5~V. Tài liệu driver yêu cầu mắc thêm điện trở khi điện áp điều khiển lớn hơn 5~V, sao cho dòng qua opto trong khoảng 8--15~mA~\cite{tb6600}. Chọn $R=2{,}2$~kΩ; giả thiết sụt áp trên LED của opto khoảng 1,5~V và điện trở có sẵn trong driver khoảng 220~Ω:
+\begin{equation}
+I=\frac{24-1{,}5}{2200+220}\approx9{,}3\ \text{mA},\qquad P_R=I^2R\approx0{,}19\ \text{W}.
+\end{equation}
+Dòng nằm trong khoảng yêu cầu. Chọn điện trở loại 0,5~W để không bị nóng.
+
+\section{Chọn thiết bị}
+\subsection{PLC Siemens S7-1200, CPU 1214C DC/DC/DC}
+Hệ thống cần 4 ngõ vào số, 6 ngõ ra số (trong đó 2 ngõ phát xung) và 1 ngõ vào tương tự. CPU 1214C có 14 ngõ vào số, 10 ngõ ra số và 2 ngõ vào tương tự nên không cần module mở rộng và còn dự phòng. Các thông số liên quan ghi ở Bảng~\ref{tab:plc}.
+
+\begin{table}[htbp]\caption{Thông số CPU 1214C DC/DC/DC liên quan tới đề tài~\cite{s71200}}\label{tab:plc}
+\begin{tabularx}{\textwidth}{|P{5.6cm}|L|}
+\hline\textbf{Thông số}&\textbf{Giá trị}\\\hline
+Điện áp nuôi&20,4--28,8~V DC\\\hline
+Dòng tiêu thụ của riêng CPU&500~mA ở 24~V DC\\\hline
+Ngõ vào số&14 ngõ, 24~V DC, 4~mA; mức 1 từ 15~V\\\hline
+Ngõ ra số&10 ngõ transistor, 24~V DC, tối đa 0,5~A mỗi ngõ\\\hline
+Phát xung&4 bộ phát xung; Q0.0 và Q0.2 tới 100~kHz\\\hline
+Ngõ vào tương tự&2 ngõ, 0--10~V, 10 bit, trở kháng vào 100~kΩ\\\hline
+Truyền thông&1 cổng Ethernet (PROFINET), 10/100~Mb/s\\\hline
+\end{tabularx}
+\end{table}
+
+CPU phải là loại \textbf{DC/DC/DC}, có ngõ ra transistor. Loại có ngõ ra rơ-le không phát được chuỗi xung cho driver nếu không lắp thêm board tín hiệu~\cite{s71200}.
+
+\subsection{Loadcell và module xử lý tín hiệu cân}
+Loadcell được chọn là loại thanh, tải định mức 1~kg, kích thước $80\times12{,}7\times12{,}7$~mm, một đầu có hai lỗ ren M5 bắt vào tháp đỡ, đầu kia có hai lỗ ren M4 mang bộ cấp liệu. Loại thanh một điểm có kết cấu gọn và ít nhạy với vị trí đặt tải, phù hợp khi trọng tâm bột trong phễu thay đổi.
+
+Module xử lý tín hiệu cân (ký hiệu A2) do em tự thiết kế. Từ các tính toán ở mục~\ref{sec:tinhcan}, module phải đáp ứng:
+\begin{itemize}
+\item Cấp điện áp ổn định cho cầu loadcell và khuếch đại tín hiệu cỡ mV.
+\item Trừ khối lượng bộ cấp liệu rỗng; xuất 0--10~V ứng với 0--200~g bột, không vượt quá 10~V.
+\item Bước xuất mịn hơn một nấc của PLC; nếu dùng DAC thì từ 12 bit trở lên.
+\item Nuôi bằng 24~V DC, gắn được trên ray DIN, kích thước không quá $60\times90$~mm.
+\end{itemize}
+\canbosung{sơ đồ nguyên lý, mạch in, linh kiện chính (ADC, DAC, vi điều khiển) và ảnh của module loadcell tự thiết kế}
+
+\subsection{Động cơ bước và driver TB6600}
+Hai động cơ bước NEMA~17, thân dài 40~mm, trục Ø5~mm, bước 1,8°, mô-men giữ từ 0,4~N·m được dùng cho đĩa quay (M1) và trục vít (M2). Driver TB6600 có các thông số ở Bảng~\ref{tab:tb}, phù hợp với nguồn 24~V và dòng 1,5~A.
+
+\begin{table}[htbp]\caption{Thông số driver TB6600~\cite{tb6600} và giá trị cài đặt}\label{tab:tb}
+\begin{tabularx}{\textwidth}{|P{5cm}|L|L|}
+\hline\textbf{Thông số}&\textbf{Dải làm việc}&\textbf{Giá trị cài đặt}\\\hline
+Điện áp nuôi&9--42~V DC&24~V DC\\\hline
+Dòng ra&0,5--4,0~A&1,5~A (S4 ON, S5 ON, S6 OFF)\\\hline
+Vi bước&1, 2, 4, 8, 16, 32&8, tức 1600~xung/vòng (S1 OFF, S2 ON, S3 OFF)\\\hline
+Ngõ vào điều khiển&PUL, DIR, EN, cách ly quang&PUL, DIR; EN để trống\\\hline
+\end{tabularx}
+\end{table}
+
+Bảng gạt công tắc có thể khác nhau giữa các hãng sản xuất, nên khi cài đặt phải theo bảng in trên vỏ driver thực tế.
+
+\subsection{Cảm biến phát hiện cốc E18-D80NK}
+E18-D80NK là cảm biến quang phản xạ khuếch tán, thân ren M18, khoảng cách phát hiện chỉnh được từ 3 đến 80~cm, nuôi 5~V DC, ngõ ra NPN thường hở~\cite{e18}. Trên mô hình, cảm biến đặt cách cốc 50~mm; khi không có cốc, vật gần nhất phía sau cách khoảng 99~mm. Ngưỡng phát hiện được chỉnh vào khoảng 70--80~mm bằng biến trở ở đuôi cảm biến.
+
+Cảm biến làm việc ở 5~V nên không nối thẳng được vào ngõ vào 24~V của PLC. Mạch phụ A3 gồm bộ hạ áp 24~V $\to$ 5~V và opto PC817 làm nhiệm vụ chuyển mức. Khi có cốc, ngõ ra cảm biến kéo xuống 0~V, LED của opto dẫn với dòng khoảng $(5-1{,}2-0{,}2)/330\approx11$~mA và transistor đưa 24~V vào ngõ I0.3. Màu dây của cảm biến không thống nhất giữa các phiên bản (tài liệu~\cite{e18} của bản E18-D80NK-N ghi đỏ là nguồn, đen là 0~V, xanh là tín hiệu, còn loại thường gặp là nâu, xanh, đen), vì vậy phải xem nhãn trên cảm biến trước khi đấu.
+
+\subsection{Công tắc hành trình KW12-3}
+Công tắc KW12-3 có cần gạt và con lăn, kích thước nhỏ, hành trình tác động ngắn. Con lăn tì vào cam bốn đỉnh trên moay-ơ của đĩa: ở mỗi trạm công tắc bị nhấn, giữa hai trạm công tắc nhả. Dùng cặp tiếp điểm COM--NO nối 24~V vào ngõ I0.2.
+
+\subsection{Nguồn và thiết bị đóng cắt}
+\textbf{Nguồn G1} là nguồn tổ ong S-75-24, 24~V -- 3~A, đáp ứng dòng tính ở mục~\ref{sec:tinhnguon}.
+
+\textbf{Aptomat Q1} loại 2 cực, cắt đồng thời dây pha và dây trung tính. Dòng vào phía 220~V khoảng $75/(0{,}85\times220)\approx0{,}4$~A, nên chọn loại 6~A hoặc 10~A, đặc tính C để không tác động nhầm khi nguồn khởi động. Aptomat này bảo vệ quá tải và ngắn mạch, không chống dòng rò, vì vậy vỏ nguồn phải được nối đất và ổ cắm nên có thiết bị chống dòng rò phía trước.
+
+\textbf{Nút nhấn} S1 (CHẠY, xanh) và S2 (DỪNG, đỏ) là loại R16-503, Ø16~mm, có đèn.
+
+\subsection{Tổng hợp thiết bị}
+Các thiết bị điện đã chọn được tổng hợp ở Bảng~\ref{tab:thietbi}.
+
+\begin{table}[htbp]\caption{Danh mục thiết bị điện chính}\label{tab:thietbi}
+\begin{tabularx}{\textwidth}{|C{1.5cm}|L|C{1.4cm}|P{5.4cm}|}
+\hline\textbf{Ký hiệu}&\textbf{Thiết bị}&\textbf{SL}&\textbf{Nhiệm vụ}\\\hline
+A1&PLC S7-1200, CPU 1214C DC/DC/DC&1&Điều khiển trung tâm\\\hline
+A2&Module loadcell tự thiết kế, ra 0--10~V&1&Xử lý tín hiệu cân\\\hline
+A3&Mạch hạ áp 5~V và opto PC817&1&Nối cảm biến cốc với PLC\\\hline
+BW&Loadcell thanh 1~kg&1&Đo khối lượng bộ cấp liệu\\\hline
+B1&Công tắc hành trình KW12-3 có con lăn&1&Báo đĩa ở trạm\\\hline
+B2&Cảm biến hồng ngoại E18-D80NK&1&Báo có cốc ở trạm rót\\\hline
+M1, M2&Động cơ bước NEMA~17, thân 40~mm&2&Quay đĩa, quay trục vít\\\hline
+U1, U2&Driver TB6600&2&Điều khiển động cơ bước\\\hline
+G1&Nguồn S-75-24, 24~V -- 3~A&1&Cấp nguồn 24~V DC\\\hline
+Q1&Aptomat 2 cực C6 hoặc C10&1&Đóng cắt, bảo vệ phía 220~V\\\hline
+S1, S2&Nút nhấn có đèn R16-503&2&CHẠY, DỪNG\\\hline
+X1&Cầu đấu ray DIN, 13 chân&1&Chia 24~V, 0~V và nối đất\\\hline
+R1--R6&Điện trở 2,2~kΩ -- 0,5~W&6&Hạn dòng cho driver và đèn nút\\\hline
+\end{tabularx}
+\end{table}
+
+\section{Kết luận chương 2}
+Chương 2 đã xác định quy trình và các chỉ tiêu kỹ thuật của mô hình, chọn phương án cấp liệu bằng trục vít, cân theo khối lượng giảm, vận chuyển cốc bằng đĩa quay và điều khiển bằng PLC S7-1200. Các tính toán cho thấy năng suất khoảng 9 cốc/phút ở mức 10~g, động cơ NEMA~17 dư mô-men cho cả hai trục, nguồn 24~V -- 3~A đủ dùng khi hai động cơ không chạy đồng thời, và độ phân giải phép cân khoảng 0,2~g khi module chỉ trải 200~g bột lên thang 0--10~V. Danh mục thiết bị đã chọn là cơ sở cho phần thiết kế ở Chương 3.

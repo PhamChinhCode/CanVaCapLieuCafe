@@ -1,0 +1,222 @@
+{
+ "01_de_trai": {
+  "so_luong": 1,
+  "V_cm3": 148.1,
+  "in_mm": [
+   124.0,
+   208.0,
+   8.0
+  ],
+  "valid": true
+ },
+ "02_de_phai": {
+  "so_luong": 1,
+  "V_cm3": 208.5,
+  "in_mm": [
+   178.0,
+   208.0,
+   8.0
+  ],
+  "valid": true
+ },
+ "03_chan_do_khay": {
+  "so_luong": 4,
+  "V_cm3": 14.3,
+  "in_mm": [
+   26.0,
+   26.0,
+   66.0
+  ],
+  "valid": true
+ },
+ "04_khay_tron": {
+  "so_luong": 1,
+  "V_cm3": 226.8,
+  "in_mm": [
+   198.0,
+   219.0,
+   28.5
+  ],
+  "valid": true
+ },
+ "05_dia_quay": {
+  "so_luong": 1,
+  "V_cm3": 124.1,
+  "in_mm": [
+   160.4,
+   160.4,
+   17.5
+  ],
+  "valid": true
+ },
+ "06_thanh_gat": {
+  "so_luong": 1,
+  "V_cm3": 20.1,
+  "in_mm": [
+   90.5,
+   77.6,
+   14.0
+  ],
+  "valid": true
+ },
+ "07a_mang_vao": {
+  "so_luong": 1,
+  "V_cm3": 56.7,
+  "in_mm": [
+   165.0,
+   60.0,
+   22.0
+  ],
+  "valid": true
+ },
+ "07b_mang_ra": {
+  "so_luong": 1,
+  "V_cm3": 21.0,
+  "in_mm": [
+   62.0,
+   60.0,
+   22.0
+  ],
+  "valid": true
+ },
+ "09_gia_do_mang_vao": {
+  "so_luong": 1,
+  "V_cm3": 69.0,
+  "in_mm": [
+   105.1,
+   91.9,
+   32.0
+  ],
+  "valid": true
+ },
+ "08_con_day_coc": {
+  "so_luong": 1,
+  "V_cm3": 35.4,
+  "in_mm": [
+   39.7,
+   72.0,
+   25.6
+  ],
+  "valid": true
+ },
+ "10_khay_chua": {
+  "so_luong": 1,
+  "V_cm3": 297.2,
+  "in_mm": [
+   114.0,
+   124.1,
+   84.9
+  ],
+  "valid": true
+ },
+ "11_coc": {
+  "so_luong": 4,
+  "V_cm3": 18.4,
+  "in_mm": [
+   50.0,
+   50.0,
+   55.0
+  ],
+  "valid": true
+ },
+ "12_thap_do": {
+  "so_luong": 1,
+  "V_cm3": 124.1,
+  "in_mm": [
+   117.3,
+   84.0,
+   84.5
+  ],
+  "valid": true
+ },
+ "13_dem_loadcell": {
+  "so_luong": 1,
+  "V_cm3": 1.2,
+  "in_mm": [
+   25.5,
+   18.0,
+   3.0
+  ],
+  "valid": true
+ },
+ "14_than_cap_lieu": {
+  "so_luong": 1,
+  "V_cm3": 114.9,
+  "in_mm": [
+   150.0,
+   62.0,
+   47.0
+  ],
+  "valid": true
+ },
+ "15_nap_cap_lieu": {
+  "so_luong": 1,
+  "V_cm3": 100.6,
+  "in_mm": [
+   112.7,
+   62.0,
+   34.0
+  ],
+  "valid": true
+ },
+ "16_pheu": {
+  "so_luong": 1,
+  "V_cm3": 55.3,
+  "in_mm": [
+   108.2,
+   108.2,
+   93.8
+  ],
+  "valid": true
+ },
+ "17_khop_noi": {
+  "so_luong": 1,
+  "V_cm3": 8.7,
+  "in_mm": [
+   20.0,
+   20.0,
+   31.0
+  ],
+  "valid": true
+ },
+ "18_then_keo": {
+  "so_luong": 2,
+  "V_cm3": 0.2,
+  "in_mm": [
+   15.8,
+   5.0,
+   3.5
+  ],
+  "valid": true
+ },
+ "19_truc_vit": {
+  "so_luong": 1,
+  "V_cm3": 13.4,
+  "in_mm": [
+   35.5,
+   35.5,
+   111.3
+  ],
+  "valid": true
+ },
+ "20_gia_hong_ngoai_dia": {
+  "so_luong": 1,
+  "V_cm3": 14.3,
+  "in_mm": [
+   52.1,
+   38.9,
+   37.0
+  ],
+  "valid": true
+ },
+ "21_gia_hong_ngoai_coc": {
+  "so_luong": 1,
+  "V_cm3": 9.2,
+  "in_mm": [
+   26.0,
+   37.4,
+   24.0
+  ],
+  "valid": true
+ }
+}

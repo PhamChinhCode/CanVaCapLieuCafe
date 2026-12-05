@@ -1,0 +1,316 @@
+\chapter{THIẾT KẾ VÀ THI CÔNG MÔ HÌNH}
+\label{ch:thietke}
+
+\section{Thiết kế cơ khí}
+\subsection{Bố cục chung}
+Mô hình được dựng hoàn chỉnh trên phần mềm CAD 3D trước khi chế tạo (Hình~\ref{fig:tongthe}). Máy và bảng điện cùng đặt trên một tấm đế gỗ $760\times400\times15$~mm: máy ở bên trái, bảng điện ở bên phải, hộp nút nhấn ở phía người vận hành. Kích thước này nhỏ hơn giới hạn $1500\times400$~mm đặt ra ở Bảng~\ref{tab:yeucau}.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{tong_the_v10.png}
+\caption{Mô hình 3D của toàn bộ hệ thống}\label{fig:tongthe}
+\end{figure}
+
+Phần máy gồm bốn cụm: máng vào và con đẩy cốc, đĩa quay, bộ cấp liệu treo trên loadcell, máng ra và khay chứa (Hình~\ref{fig:tonghop}).
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.92\textwidth]{tong_hop.png}
+\caption{Các hướng nhìn của phần máy (hình dựng trước khi lắp cảm biến và bảng điện)}\label{fig:tonghop}
+\end{figure}
+
+\subsection{Cụm cấp cốc và đĩa quay}
+Cốc có đường kính ngoài 50~mm, cao 55~mm, xếp hàng trên máng vào dốc 24°. Phía sau cốc cuối có một con đẩy nặng khoảng 55~g cũng trượt theo dốc để đẩy cả hàng cốc, nhờ đó không cần lò xo hay dây thun. Vành đĩa chặn cốc lại; khi hốc đĩa quay tới, cốc trượt qua một bậc cao 7~mm và rơi vào hốc.
+
+Đĩa có bán kính 85~mm với bốn hốc cách nhau 90°, tâm cốc nằm trên vòng tròn bán kính 68~mm. Động cơ M1 đặt dưới sàn và dẫn động đĩa trực tiếp. Cốc không được đĩa nâng lên mà trượt trên sàn khay tròn, vì vậy sàn phải nhẵn và hai bên có thành giữ. Ở cửa ra, hai thanh dẫn hướng cố định đẩy cốc ra khỏi hốc, sang máng ra dốc 26° rồi xuống khay. Khay chứa được 3 cốc.
+
+\subsection{Bộ cấp liệu và buồng trục vít}
+\label{sec:buongvit}
+Hình~\ref{fig:buongvit} là mặt cắt của bộ cấp liệu. Phễu vuông $100\times100$~mm có vách dốc 60° để bột dễ trượt. Cổ phễu $28\times28$~mm thu dần tới miệng $20\times20$~mm nằm sát cánh vít. Trục vít đường kính 35,5~mm, dài 111,3~mm quay trong buồng đường kính 37,5~mm, hở 1~mm mỗi bên. Bột bị đẩy tới cửa xả $27\times30$~mm rồi rơi vào cốc; miệng cốc cách đáy bộ cấp liệu 6~mm.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.95\textwidth]{buong_truc_vit_v6.png}
+\caption{Mặt cắt bộ cấp liệu: phễu, trục vít, khớp nối, động cơ và loadcell}\label{fig:buongvit}
+\end{figure}
+
+Một số điểm cần lưu ý khi thiết kế cụm này:
+\begin{itemize}
+\item Vỏ buồng vít tách làm hai nửa (thân và nắp) để đặt được trục vít vào ổ đỡ; hai nửa ghép bằng sáu vít M3.
+\item Trục được đỡ ở cả hai đầu: cổ trục phía động cơ và đầu tròn ở vách trước. Cổ trục chỉ dài 4,5~mm nên một ổ đỡ không giữ thẳng được trục.
+\item Động cơ M2 nối với trục vít qua khớp nối và then. Cả động cơ, buồng vít và phễu là một khối treo trên loadcell.
+\item Khe hở nhỏ nhất giữa khối treo và phần cố định là 6~mm. Dây của động cơ M2 phải để võng, mềm và cố định một đầu vào tháp, vì dây căng sẽ tạo lực phụ lên loadcell.
+\end{itemize}
+
+\subsection{Gá lắp loadcell}
+Loadcell đặt nằm ngang dưới bộ cấp liệu. Một đầu bắt vào đỉnh tháp đỡ bằng hai vít M5, đầu còn lại bắt vào thân bộ cấp liệu qua một miếng đệm dày 3~mm để phần giữa của loadcell không chạm vào vật nào. Dưới đầu tự do có vít chặn quá tải M4, chỉnh cách đáy loadcell khoảng 0,3~mm.
+
+\subsection{Gá lắp cảm biến}
+\textbf{Công tắc hành trình} (Hình~\ref{fig:congtac}) được bắt trên thanh gạt cố định phía trên đĩa. Moay-ơ của đĩa là một cam bốn đỉnh, bán kính đỉnh 17~mm, bán kính chân 13,5~mm. Công tắc bị nhấn trong khoảng $\pm12^\circ$ quanh mỗi trạm. Giá đỡ có rãnh để chỉnh góc $\pm5^\circ$ và chỉnh độ sâu nhấn $\pm1{,}5$~mm.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.72\textwidth]{cong_tac_hanh_trinh_v10.png}
+\caption{Công tắc hành trình tì vào cam trên moay-ơ của đĩa quay}\label{fig:congtac}
+\end{figure}
+
+\textbf{Cảm biến hồng ngoại} nằm ngang trong tháp đỡ, chiếu qua một cửa sổ và khe trên vành khay tới cốc ở trạm rót. Giá đỡ trượt được $\pm8$~mm theo phương chiếu. Vì vành đĩa đi ngang trước cảm biến khi quay nên chương trình chỉ đọc cảm biến lúc đĩa đã dừng.
+
+\subsection{Kiểm tra va chạm trên mô hình 3D}
+Mô hình 3D được kiểm tra va chạm ở các vị trí của đĩa từ 0 đến 90°, mỗi bước 5°, và của trục vít từ 0 đến 360°, mỗi bước 30°. Không có vị trí nào hai chi tiết chạm nhau ngoài ý muốn. Kiểm tra này chưa tính độ võng của chi tiết in và sai số chế tạo.
+
+\section{Thiết kế hệ thống điện}
+Phần điện được thể hiện trong bộ bản vẽ AutoCAD gồm 9 tờ khổ A3 ở Phụ lục~\ref{pl:banve}: bố trí, chi tiết gá, sơ đồ khoan, vật tư, sơ đồ nguyên lý, sơ đồ chân và bảng dây. Hệ thống có 60 dây, mỗi dây mang một số duy nhất ghi ở cả hai đầu. Số dây được chia theo nhóm: 1xx là 220~V AC, 2xx là +24~V, 3xx là 0~V, 4xx là nối đất, 5xx là ngõ vào, 6xx là ngõ ra, 7xx là động cơ và 8xx là tín hiệu cân.
+
+\subsection{Bố trí bảng điện}
+Hình~\ref{fig:botri} là bố trí thiết bị trên tấm đế. Thiết bị lắp trên hai hàng ray DIN, giữa và hai bên là máng nhựa $25\times45$~mm. Hàng trên dành cho phần tín hiệu: cầu đấu X1, mạch chuyển mức A3, module cân A2 và PLC A1. Hàng dưới dành cho phần công suất: hai driver, nguồn G1 và aptomat Q1. Dây 220~V và dây động cơ đi máng riêng, không chung với dây loadcell và dây cảm biến để giảm nhiễu.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{bo_tri.pdf}
+\caption{Bố trí máy và bảng điện trên tấm đế}\label{fig:botri}
+\end{figure}
+
+\subsection{Mạch cấp nguồn và nối đất}
+Mạch cấp nguồn ở Hình~\ref{fig:sdnguon}. Điện 220~V qua aptomat Q1 vào nguồn G1. Phía 24~V được chia qua cầu đấu X1: chân 1--5 là +24~V, chân 6--11 là 0~V, chân 12--13 là nối đất. Mỗi driver lấy nguồn bằng cặp dây riêng từ cầu đấu, không nối chuyền từ driver này sang driver kia, để dòng xung của động cơ không gây sụt áp cho PLC và module cân.
+
+\begin{figure}[htbp]\centering
+\includegraphics[angle=90,height=.88\textheight]{so_do_nguon.pdf}
+\caption{Sơ đồ mạch cấp nguồn và nối đất}\label{fig:sdnguon}
+\end{figure}
+
+\subsection{Mạch động lực của động cơ bước}
+Hình~\ref{fig:sddongco} là sơ đồ nối hai driver với hai động cơ. Hai dây thông nhau khi đo bằng đồng hồ là một cuộn: một cuộn nối vào A+, A$-$, cuộn kia nối vào B+, B$-$. Nếu động cơ quay ngược chiều mong muốn thì đảo hai dây của một cuộn hoặc đổi chiều trong cấu hình trục. Không được rút dây động cơ khi driver đang có điện.
+
+\begin{figure}[htbp]\centering
+\includegraphics[trim=0 14 70 0,clip,width=.95\textwidth]{so_do_dong_co.pdf}
+\caption{Sơ đồ mạch động lực của hai động cơ bước}\label{fig:sddongco}
+\end{figure}
+
+\subsection{Mạch điều khiển và đấu nối PLC}
+Sơ đồ đấu nối ngõ vào, ngõ ra của PLC ở Hình~\ref{fig:sdplc}; địa chỉ được liệt kê ở Bảng~\ref{tab:io}. Các ngõ vào nối kiểu sink: chân chung 1M nối 0~V, thiết bị đưa +24~V vào ngõ vào khi tác động. Ngõ ra PLC cấp +24~V qua điện trở 2,2~kΩ vào chân dương của opto trong driver, chân âm nối 0~V.
+
+\begin{figure}[p]\centering
+\includegraphics[trim=8 22 14 22,clip,width=\textwidth]{so_do_plc.pdf}
+\caption{Sơ đồ đấu nối ngõ vào, ngõ ra của PLC}\label{fig:sdplc}
+\end{figure}
+
+\begin{table}[htbp]\caption{Phân công địa chỉ vào/ra của PLC}\label{tab:io}
+\begin{tabularx}{\textwidth}{|C{1.9cm}|P{3cm}|L|P{4.6cm}|}
+\hline\textbf{Địa chỉ}&\textbf{Tên biến}&\textbf{Thiết bị}&\textbf{Ý nghĩa}\\\hline
+I0.0&S1\_Chay&Nút S1&1 = đang nhấn CHẠY\\\hline
+I0.1&S2\_Dung&Nút S2&1 = đang nhấn DỪNG\\\hline
+I0.2&B1\_TaiTram&Công tắc hành trình&1 = đĩa ở trạm\\\hline
+I0.3&B2\_CoCoc&Cảm biến cốc, qua A3&1 = có cốc ở trạm rót\\\hline
+IW64&AI\_Can&Module cân A2&0--27648 ứng với 0--10~V\\\hline
+Q0.0, Q0.1&Truc\_Dia&Driver U1&Xung và chiều, PTO1\\\hline
+Q0.2, Q0.3&Truc\_Vit&Driver U2&Xung và chiều, PTO2\\\hline
+Q0.4&H1\_DenChay&Đèn trên nút S1&Sáng khi máy đang chạy\\\hline
+Q0.5&H2\_DenDung&Đèn trên nút S2&Sáng khi dừng, nháy khi có lỗi\\\hline
+\end{tabularx}
+\end{table}
+
+Nút DỪNG S2 chỉ báo cho PLC dừng máy, không cắt điện, nên không phải là nút dừng khẩn cấp. Khi có nguy hiểm phải gạt aptomat Q1.
+
+\subsection{Mạch đo khối lượng và mạch cảm biến cốc}
+Tín hiệu của loadcell đi bằng cáp có lưới chống nhiễu tới module A2; lưới chỉ nối đất ở một đầu. Module xuất 0--10~V vào AI~0 của CPU bằng cặp dây xoắn (Hình~\ref{fig:sdlc}). Ngõ AI~1 không dùng được nối tắt với 2M.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.9\textwidth]{so_do_loadcell.pdf}
+\caption{Sơ đồ nối loadcell, module cân và ngõ vào tương tự của PLC}\label{fig:sdlc}
+\end{figure}
+
+Cảm biến cốc nối vào PLC qua mạch A3 (Hình~\ref{fig:sdcb}). Bộ hạ áp phải được chỉnh đúng 5~V trước khi nối cảm biến.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.85\textwidth]{so_do_cam_bien.pdf}
+\caption{Sơ đồ nối cảm biến cốc E18-D80NK với PLC}\label{fig:sdcb}
+\end{figure}
+
+\section{Thuật toán điều khiển}
+\subsection{Lưu đồ chương trình chính}
+Chương trình được tổ chức theo dạng máy trạng thái: tại một thời điểm máy chỉ ở một bước, mỗi bước có lệnh và điều kiện chuyển riêng. Cách này giúp theo dõi trên giao diện đang ở bước nào và khoanh vùng lỗi nhanh. Lưu đồ chính ở Hình~\ref{fig:luudo}, các bước và điều kiện chuyển ghi ở Bảng~\ref{tab:buoc}.
+
+\begin{figure}[p]\centering
+\includegraphics{luu_do_chinh.pdf}
+\caption{Lưu đồ chương trình chính ở chế độ tự động}\label{fig:luudo}
+\end{figure}
+
+\begin{table}[htbp]\caption{Các bước của máy trạng thái}\label{tab:buoc}
+\begin{tabularx}{\textwidth}{|C{1.4cm}|L|L|}
+\hline\textbf{Bước}&\textbf{Hành động}&\textbf{Điều kiện chuyển}\\\hline
+0&Chờ; cho phép chạy thủ công&Nhấn CHẠY $\to$ 10\\\hline
+10&Tìm gốc: quay đĩa chậm 20~°/s&B1 nhả rồi nhấn $\to$ 11; quá 10~s: lỗi 1\\\hline
+11&Quay thêm góc bù 12,4° (55~xung)&Xong $\to$ 19\\\hline
+19&Chờ khay còn chỗ và trục vít đã dừng&Đủ điều kiện $\to$ 20\\\hline
+20&Quay đĩa 90°, 75~°/s&Xong và B1 đã nhả rồi nhấn lại $\to$ 30; sai: lỗi 2\\\hline
+30&Chờ 0,2~s, đọc cảm biến cốc&Có cốc $\to$ 40; không có $\to$ 19; 4 lần liền không có: lỗi 3\\\hline
+40&Chờ 0,5~s, lưu khối lượng đầu $W_0$&Đủ bột $\to$ 50; ít bột: lỗi 4\\\hline
+50&Rót nhanh 60~vòng/phút&Còn thiếu $\le3$~g $\to$ 60; kẹt $\to$ 61\\\hline
+60&Rót chậm 18~vòng/phút&Còn thiếu $\le$ lượng bù $\to$ 70; kẹt $\to$ 61\\\hline
+61, 62&Lùi 0,5 vòng, tiến bù 0,5 vòng&Xong $\to$ 50\\\hline
+70&Dừng vít, chờ 0,8~s, ghi $W_0-W$&$\to$ 19\\\hline
+900&Dừng cả hai trục, đèn DỪNG nháy&Xóa lỗi $\to$ 0\\\hline
+\end{tabularx}
+\end{table}
+
+\subsection{Tìm gốc và kiểm tra vị trí đĩa}
+Khi mới đóng điện, PLC không biết đĩa đang ở góc nào. Chương trình quay chậm đĩa tới khi B1 chuyển từ nhả sang nhấn. Sườn này xuất hiện trước khi đĩa vào giữa trạm khoảng 12° nên chương trình quay thêm 55~xung, tức $55\times0{,}225=12{,}4^\circ$. Giá trị bù phải chỉnh lại trên máy thật vì phụ thuộc vị trí lắp công tắc.
+
+Ở mỗi lượt quay 90°, chương trình kiểm tra hai điều: B1 đã nhả trong lúc quay, chứng tỏ đĩa có chuyển động; và B1 đang nhấn khi dừng, chứng tỏ đĩa đã tới trạm. Nếu một trong hai sai thì báo lỗi trượt bước. Nhờ đó phát hiện được động cơ kẹt hoặc mất bước mà không cần encoder.
+
+\subsection{Rót hai cấp tốc độ và bù lượng rơi thêm}
+Lưu đồ rót bột ở Hình~\ref{fig:luudorot}. Phần lớn bột được rót nhanh để rút ngắn thời gian; khi còn thiếu 3~g thì chuyển sang rót chậm để giảm lượng rơi thêm. Vít dừng sớm hơn mức đặt một lượng bù $b$:
+\begin{equation}
+m_{\text{đ}}-\left(W_0-W\right)\le b .
+\end{equation}
+Giá trị ban đầu $b=0{,}9$~g lấy từ mô phỏng bột (mục~\ref{sec:mophongbot}) và được chỉnh theo sai số trung bình đo được khi chạy thử (mục~\ref{sec:chinhbu}).
+
+\begin{figure}[htbp]\centering
+\includegraphics{luu_do_rot.pdf}
+\caption{Lưu đồ rót bột theo cân}\label{fig:luudorot}
+\end{figure}
+
+\subsection{Chống kẹt bột}
+Nếu bột tạo vòm ở miệng phễu, vít vẫn quay nhưng cân không giảm. Chương trình coi là kẹt khi trục vít đã quay thêm 1,2 vòng mà khối lượng giảm chưa tới 0,5~g. Ở điều kiện bình thường, 1,2 vòng cho khoảng 4,5~g nên ngưỡng này không gây báo nhầm, đồng thời lớn hơn hai nấc của ngõ vào tương tự (0,39~g) nên không bị nhiễu che lấp. Khi kẹt, vít lùi nửa vòng để phá vòm rồi tiến bù nửa vòng và rót tiếp.
+
+Việc phát hiện kẹt được tính theo số vòng quay chứ không theo thời gian. Ở tốc độ chậm, 1,5~s chỉ được 0,45 vòng; nếu tính theo thời gian, vít có thể lùi liên tục mà không bao giờ đẩy được bột ra. Nếu đã rót quá 40~s mà chưa đủ, chương trình dừng và báo lỗi hết bột hoặc tắc.
+
+\section{Chương trình PLC trên TIA Portal}
+\subsection{Cấu hình phần cứng}
+Chương trình được tổ chức trong TIA Portal V16 với CPU 1214C DC/DC/DC. Các mục cấu hình chính:
+\begin{itemize}
+\item \textbf{Phát xung:} bật PTO1 và PTO2, kiểu tín hiệu xung và chiều; PTO1 dùng Q0.0/Q0.1, PTO2 dùng Q0.2/Q0.3.
+\item \textbf{Trục chuyển động:} tạo hai đối tượng \texttt{Truc\_Dia} và \texttt{Truc\_Vit} kiểu \textit{Positioning axis}, đơn vị độ, 1600 xung cho một vòng ứng với 360°. Gia tốc của trục đĩa đặt 187,5~°/s\textsuperscript{2} theo mục~\ref{sec:tinhdia}.
+\item \textbf{Ngõ vào tương tự:} AI~0, 0--10~V, lọc nhiễu 50~Hz, làm mượt mức yếu.
+\item \textbf{Ngõ vào số:} thời gian lọc 6,4~ms để loại dội tiếp điểm của nút nhấn và công tắc hành trình.
+\item \textbf{Bit nhớ xung nhịp:} bật Clock 1~Hz để nháy đèn báo lỗi.
+\end{itemize}
+
+\subsection{Cấu trúc chương trình}
+Chương trình chia thành các khối như Hình~\ref{fig:khoict} và Bảng~\ref{tab:khoict}. Việc tách khối đọc cân, khối trình tự và khối chuyển động giúp kiểm tra từng phần riêng. Mã nguồn viết bằng ngôn ngữ SCL, ghi ở Phụ lục~\ref{pl:code}.
+
+\begin{figure}[htbp]\centering
+\includegraphics{cau_truc_ct.pdf}
+\caption{Cấu trúc chương trình PLC}\label{fig:khoict}
+\end{figure}
+
+\begin{table}[htbp]\caption{Các khối chương trình}\label{tab:khoict}
+\begin{tabularx}{\textwidth}{|P{3.2cm}|L|}
+\hline\textbf{Khối}&\textbf{Nhiệm vụ}\\\hline
+OB1&Gọi FB\_ChuTrinh rồi FB\_Truc, điều khiển đèn báo\\\hline
+OB30&Ngắt chu kỳ 20~ms, gọi FB\_Can để lấy mẫu đều đặn\\\hline
+FB\_Can&Trung bình trượt 8 mẫu, trừ điểm không, nhân hệ số, phát hiện tín hiệu ngoài dải\\\hline
+FB\_ChuTrinh&Máy trạng thái của Bảng~\ref{tab:buoc}, chế độ thủ công, đếm cốc, mã lỗi\\\hline
+FB\_Truc&Gọi các lệnh MC\_Power, MC\_Reset, MC\_MoveRelative, MC\_MoveVelocity, MC\_Halt cho hai trục\\\hline
+DB\_HMI&Các biến trao đổi với giao diện WinCC\\\hline
+\end{tabularx}
+\end{table}
+
+\subsection{Xử lý tín hiệu cân}
+FB\_Can lấy mẫu mỗi 20~ms và tính trung bình 8 mẫu gần nhất, tương ứng cửa sổ 160~ms. Khối lượng bột được tính bằng
+\begin{equation}
+W=\left(\overline{N}-N_0\right)k,
+\end{equation}
+với $\overline{N}$ là giá trị trung bình, $N_0$ là giá trị khi phễu rỗng và $k$ là hệ số hiệu chuẩn. Giá trị ban đầu của $k$ là $200/27648\approx0{,}00723$~g. Hai lệnh \textit{lấy không} và \textit{hiệu chuẩn} trên giao diện cập nhật $N_0$ và $k$; hai giá trị này nằm trong vùng nhớ giữ lại khi mất điện.
+
+Cửa sổ lọc là sự cân bằng giữa nhiễu và độ trễ. Trung bình trượt 160~ms gây trễ khoảng 70~ms; ở tốc độ rót chậm 1,13~g/s, độ trễ này tương ứng khoảng 0,08~g, nhỏ hơn một nấc của phép cân.
+
+\subsection{Khóa liên động và xử lý lỗi}
+Lệnh quay đĩa chỉ được phát khi trục vít đã đứng yên, và trục vít chỉ quay ở các bước 50--62, khi đĩa đã dừng. Ở chế độ thủ công cũng có điều kiện tương tự. Các mã lỗi được liệt kê ở Bảng~\ref{tab:loi}.
+
+\begin{table}[htbp]\caption{Các mã lỗi và cách xử lý}\label{tab:loi}
+\begin{tabularx}{\textwidth}{|C{1cm}|P{4.6cm}|L|}
+\hline\textbf{Mã}&\textbf{Nguyên nhân}&\textbf{Xử lý của người vận hành}\\\hline
+1&Không tìm được gốc đĩa trong 10~s&Kiểm tra động cơ đĩa, công tắc B1\\\hline
+2&Đĩa không tới đúng trạm&Gỡ cốc kẹt, chạy lại để tìm gốc\\\hline
+3&Bốn trạm liền không có cốc&Thêm cốc vào máng\\\hline
+4&Bột trong phễu dưới 25~g&Thêm bột khi máy đang dừng\\\hline
+5&Rót quá 40~s chưa đủ&Kiểm tra vòm bột, cửa xả\\\hline
+6&Tín hiệu cân ngoài dải&Kiểm tra dây loadcell, module A2\\\hline
+7&Lỗi trục chuyển động&Xem chẩn đoán trục trong TIA Portal\\\hline
+\end{tabularx}
+\end{table}
+
+\section{Giao diện WinCC}
+\label{sec:wincc}
+Giao diện được thiết kế trên WinCC trong TIA Portal, chạy trên máy tính và kết nối với PLC qua PROFINET. Giao diện gồm ba màn hình.
+
+\textbf{Màn hình chính} (Hình~\ref{fig:hmi1}) dùng khi vận hành: đặt khối lượng, chạy, dừng, xem khối lượng đang rót, lượng bột còn trong phễu, số cốc và trạng thái máy.
+
+\begin{figure}[htbp]\centering
+\includegraphics{wincc_chinh.pdf}
+\caption{Bố cục thiết kế của màn hình chính}\label{fig:hmi1}
+\end{figure}
+
+\textbf{Màn hình cài đặt} (Hình~\ref{fig:hmi2}) gồm ba nhóm: thông số rót, hiệu chuẩn cân và chạy thủ công. Các nút chạy thủ công chỉ có tác dụng khi bật chế độ thủ công và máy đang dừng.
+
+\begin{figure}[htbp]\centering
+\includegraphics{wincc_cai_dat.pdf}
+\caption{Bố cục thiết kế của màn hình cài đặt}\label{fig:hmi2}
+\end{figure}
+
+\textbf{Màn hình lịch sử} hiển thị đồ thị khối lượng theo thời gian, bảng cảnh báo theo mã lỗi ở Bảng~\ref{tab:loi} và khối lượng các cốc đã rót.
+
+Các biến trao đổi giữa WinCC và PLC nằm trong DB\_HMI và DB\_ChuTrinh, liệt kê ở Bảng~\ref{tab:bienhmi}.
+
+\begin{table}[htbp]\caption{Các biến chính của giao diện WinCC}\label{tab:bienhmi}
+\begin{tabularx}{\textwidth}{|P{5.4cm}|C{1.6cm}|L|}
+\hline\textbf{Biến}&\textbf{Kiểu}&\textbf{Ý nghĩa}\\\hline
+DB\_HMI.rMucDat&Real&Khối lượng đặt, giới hạn nhập 5--20~g\\\hline
+DB\_HMI.rNguongCham, rBu, rBotMin&Real&Ngưỡng rót chậm, lượng bù, bột tối thiểu\\\hline
+DB\_HMI.bChay, bDung, bXoaLoi, bLayKhay&Bool&Nút lệnh\\\hline
+DB\_HMI.bThuCong, bNhapDia, bNhapVitToi, bNhapVitLui&Bool&Chạy thủ công\\\hline
+DB\_HMI.bLayKhong, bHieuChuan, rQuaCan&Bool, Real&Hiệu chuẩn cân\\\hline
+DB\_HMI.rCan&Real&Khối lượng bột trên cân\\\hline
+DB\_ChuTrinh.rDaRot, rKetQua&Real&Lượng đang rót, khối lượng cốc vừa xong\\\hline
+DB\_ChuTrinh.nBuoc, nMaLoi, nSoCoc&Int&Bước hiện tại, mã lỗi, số cốc\\\hline
+\end{tabularx}
+\end{table}
+
+Giao diện khi chạy thật ở Hình~\ref{fig:hmithat}.
+
+\begin{figure}[htbp]\centering\hinhcho{ảnh chụp màn hình WinCC khi chạy thật}\caption{Giao diện WinCC khi vận hành}\label{fig:hmithat}\end{figure}
+
+\section{Thi công mô hình}
+\subsection{Chế tạo chi tiết cơ khí}
+Phần lớn chi tiết được in 3D bằng công nghệ FDM, bàn in tối thiểu $220\times220$~mm, đầu in 0,4~mm, chiều dày lớp 0,2~mm, 4 đường viền, độ đặc 25\%. Các chi tiết chịu lực hoặc gần động cơ có thiết lập riêng ở Bảng~\ref{tab:in}. Danh sách đầy đủ các chi tiết in ở Phụ lục~\ref{pl:chitiet}.
+
+\begin{table}[htbp]\caption{Yêu cầu in của một số chi tiết quan trọng}\label{tab:in}
+\begin{tabularx}{\textwidth}{|P{4.4cm}|L|}
+\hline\textbf{Chi tiết}&\textbf{Yêu cầu}\\\hline
+Tháp đỡ loadcell&Độ đặc 40\%, in nằm trên vách trước\\\hline
+Đệm loadcell, khớp nối, then&Độ đặc 100\%\\\hline
+Thân cấp liệu, khớp nối, then&Nhựa PETG vì nằm gần động cơ\\\hline
+Phễu&In úp ngược, mài nhẵn mặt trong để bột trượt\\\hline
+Khay tròn, thanh gạt, máng vào&Mài nhẵn hoặc dán băng PTFE ở mặt cốc trượt\\\hline
+\end{tabularx}
+\end{table}
+
+\subsection{Trình tự lắp ráp cơ khí}
+\begin{enumerate}
+\item Ghép hai nửa đế in, bắt bốn chân đỡ và tháp đỡ; bắt cụm này lên tấm đế gỗ.
+\item Bắt động cơ M1 dưới khay tròn, đặt khay lên bốn chân, lắp đĩa quay lên trục và chừa khe 2~mm với sàn.
+\item Lắp thanh gạt, máng vào, máng ra và khay chứa. Bỏ đai ốc M8 vào con đẩy tới khi nặng khoảng 55~g.
+\item Lắp động cơ M2, khớp nối, then và trục vít vào thân cấp liệu, đậy nắp. Quay tay phải nhẹ.
+\item Bắt loadcell vào tháp, bắt bộ cấp liệu lên loadcell qua miếng đệm, chỉnh vít chặn quá tải.
+\item Lắp công tắc hành trình, cảm biến cốc và phễu. Đi dây động cơ M2 võng và mềm.
+\end{enumerate}
+
+Phần cơ khí sau khi lắp ráp ở Hình~\ref{fig:cokhi}.
+
+\begin{figure}[htbp]\centering\hinhcho{các chi tiết in 3D và phần máy sau khi lắp}\caption{Phần cơ khí của mô hình sau khi lắp ráp}\label{fig:cokhi}\end{figure}
+
+\subsection{Lắp đặt và đấu nối điện}
+Tấm đế được khoan theo tờ bản vẽ số 3, lắp máng nhựa, ray DIN rồi lắp thiết bị theo Hình~\ref{fig:botri}. Dây được cắt theo chiều dài ước tính trong bảng dây, bấm đầu cốt và đánh số ở cả hai đầu. Sau khi đấu xong, hệ thống được đóng điện lần đầu theo từng bước:
+\begin{enumerate}
+\item Khi chưa cắm điện: đo thông mạch theo bảng dây; kiểm tra +24~V không chạm 0~V, 220~V không chạm vỏ; kiểm tra vỏ nguồn thông với chân đất của phích cắm.
+\item Tháo dây +24~V khỏi cầu đấu, đóng Q1, đo và chỉnh điện áp ra của G1 về 24~V.
+\item Nối lại dây +24~V, cấp điện cho PLC, kiểm tra các ngõ vào bằng bảng theo dõi trong TIA Portal khi nhấn nút, gạt công tắc hành trình và đặt cốc.
+\item Chỉnh mạch hạ áp của A3 đúng 5~V trước khi nối cảm biến.
+\item Gạt công tắc của driver khi đã tắt điện, sau đó chạy từng động cơ ở chế độ thủ công.
+\end{enumerate}
+
+Bảng điện sau khi đấu nối ở Hình~\ref{fig:bangdien} và toàn bộ mô hình ở Hình~\ref{fig:mohinhthat}.
+
+\begin{figure}[htbp]\centering\hinhcho{bảng điện sau khi đấu dây}\caption{Bảng điện sau khi đấu nối}\label{fig:bangdien}\end{figure}
+
+\begin{figure}[htbp]\centering\hinhcho[6cm]{toàn bộ mô hình hoàn chỉnh}\caption{Mô hình hoàn chỉnh}\label{fig:mohinhthat}\end{figure}
+
+\section{Kết luận chương 3}
+Chương 3 đã trình bày thiết kế cơ khí của máy với bộ cấp liệu trục vít treo trên loadcell và đĩa quay bốn hốc; thiết kế điện gồm mạch nguồn, mạch động lực, mạch điều khiển và mạch đo; thuật toán điều khiển dạng máy trạng thái với rót hai cấp tốc độ, bù lượng rơi thêm và chống kẹt; cấu trúc chương trình PLC và giao diện WinCC; cùng trình tự thi công mô hình. Chương 4 trình bày việc kiểm tra thiết kế bằng mô phỏng và thử nghiệm trên mô hình.

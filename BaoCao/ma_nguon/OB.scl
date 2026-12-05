@@ -1,0 +1,29 @@
+// OB30 (ngắt chu kỳ 20 ms): đọc cân
+"DB_Can"(iTho := "AI_Can", bLayKhong := "DB_HMI".bLayKhong,
+         bHieuChuan := "DB_HMI".bHieuChuan, rQuaCan := "DB_HMI".rQuaCan);
+"DB_HMI".rCan := "DB_Can".rGam;
+
+// OB1: trình tự rồi chuyển động
+"DB_ChuTrinh"(bChay := "S1_Chay" OR "DB_HMI".bChay,
+              bDung := "S2_Dung" OR "DB_HMI".bDung,
+              bXoaLoi := "DB_HMI".bXoaLoi, bLayKhay := "DB_HMI".bLayKhay,
+              bThuCong := "DB_HMI".bThuCong, bNhapDia := "DB_HMI".bNhapDia,
+              bNhapVitToi := "DB_HMI".bNhapVitToi, bNhapVitLui := "DB_HMI".bNhapVitLui,
+              bTaiTram := "B1_TaiTram", bCoCoc := "B2_CoCoc",
+              rCan := "DB_Can".rGam, bLoiCan := "DB_Can".bLoi,
+              rViTriVit := "Truc_Vit".Position,
+              bSanSang := "DB_Truc".bSanSang, bDiaXong := "DB_Truc".bDiaXong,
+              bDiaDung := "DB_Truc".bDiaDung, bVitDung := "DB_Truc".bVitDung,
+              bLoiTruc := "DB_Truc".bLoi,
+              rMucDat := "DB_HMI".rMucDat, rNguongCham := "DB_HMI".rNguongCham,
+              rBu := "DB_HMI".rBu, rBotMin := "DB_HMI".rBotMin);
+
+"DB_Truc"(bChoPhep := TRUE, bXoaLoi := "DB_HMI".bXoaLoi,
+          rVanTocVit := "DB_ChuTrinh".rVanTocVit,
+          bDiaTimGoc := "DB_ChuTrinh".bDiaTimGoc, bDiaBuoc := "DB_ChuTrinh".bDiaBuoc,
+          bDungDia := "DB_ChuTrinh".bDungDia,
+          rGocDia := "DB_ChuTrinh".rGocDia, rVanTocDia := "DB_ChuTrinh".rVanTocDia);
+
+"H1_DenChay" := "DB_ChuTrinh".nBuoc > 0 AND "DB_ChuTrinh".nBuoc < 900;
+"H2_DenDung" := "DB_ChuTrinh".nBuoc = 0
+                OR ("DB_ChuTrinh".nBuoc = 900 AND "Clock_1Hz");

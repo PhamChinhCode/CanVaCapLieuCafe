@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.pyc
+
+# Tệp tạm, bản sao lưu tự động, nhật ký
+*.bak
+*.tmp
+*.log
+
+# Sản phẩm đóng gói (tạo lại từ thư mục BaoCao)
+*.zip
+
+# Tệp trung gian khi biên dịch LaTeX
+*.aux
+*.toc
+*.lof
+*.lot
+*.out
+*.synctex.gz
+*.xdv
+
+# Ảnh chụp thử và bộ nhớ đệm hình học của mô phỏng (tạo lại được; sdf.npz 110 MB vượt giới hạn 100 MB của GitHub)
+Models/tmp/
+Models/ThietKeHoanChinh/sim/geo/
+
+# Mô hình 3D và video mô phỏng: nặng, không đưa vào git (tạo lại từ mã Python trong Models/ hoặc sao lưu riêng)
+*.step
+*.stp
+*.STEP
+*.stl
+*.STL
+*.3mf
+*.sc
+*.mp4
+*.gif

@@ -1,0 +1,47 @@
+\appendix
+\dinhdangphuluc
+
+\chapter{MÃ NGUỒN CHƯƠNG TRÌNH PLC}\label{pl:code}
+\section*{A.1. Khối FB\_Can}
+\manguon{FB_Can.scl}
+\section*{A.2. Khối FB\_ChuTrinh}
+\manguon{FB_ChuTrinh.scl}
+\section*{A.3. Khối FB\_Truc}
+\manguon{FB_Truc.scl}
+\section*{A.4. Nội dung OB30 và OB1}
+\manguon{OB.scl}
+
+\chapter{DANH SÁCH CHI TIẾT IN 3D VÀ NGUỒN MÔ HÌNH LINH KIỆN}\label{pl:chitiet}
+Các chi tiết in 3D được liệt kê ở Bảng~\ref{tab:chitietin}.
+
+\begin{longtable}{|C{1.2cm}|P{6.4cm}|C{1.2cm}|P{5.4cm}|}
+\caption{Danh sách chi tiết in 3D}\label{tab:chitietin}\\
+\hline\textbf{Số}&\textbf{Tên chi tiết}&\textbf{SL}&\textbf{Kích thước khi in (mm)}\\\hline\endfirsthead
+\hline\textbf{Số}&\textbf{Tên chi tiết}&\textbf{SL}&\textbf{Kích thước khi in (mm)}\\\hline\endhead
+01&Đế trái&1&$124\times208\times8$\\\hline 02&Đế phải&1&$178\times208\times8$\\\hline 03&Chân đỡ khay&4&$26\times26\times66$\\\hline
+04&Khay tròn&1&$198\times219\times28$\\\hline 05&Đĩa quay&1&$160\times160\times18$\\\hline 06&Thanh gạt&1&$91\times78\times14$\\\hline
+07a&Máng vào&1&$165\times60\times22$\\\hline 07b&Máng ra&1&$62\times60\times22$\\\hline 08&Con đẩy cốc&1&$40\times72\times26$\\\hline
+09&Giá đỡ máng vào&1&$104\times92\times32$\\\hline 10&Khay chứa&1&$114\times124\times85$\\\hline 11&Cốc&4&Ø$50\times55$\\\hline
+12&Tháp đỡ&1&$117\times84\times85$\\\hline 13&Đệm loadcell&1&$26\times18\times3$\\\hline 14&Thân cấp liệu&1&$150\times62\times47$\\\hline
+15&Nắp cấp liệu&1&$113\times62\times34$\\\hline 16&Phễu&1&$108\times108\times94$\\\hline 17&Khớp nối&1&Ø$20\times31$\\\hline
+18&Then kéo&2&$16\times5\times3{,}5$\\\hline 20&Giá công tắc hành trình&1&$40\times67\times10$\\\hline 21&Giá cảm biến cốc&1&$26\times37\times24$\\\hline
+22&Hộp nút nhấn&1&$67\times104\times51$\\\hline 23&Kẹp ray TB6600&2&$18\times98\times25$\\\hline 24&Kẹp ray nguồn&2&$18\times48\times34$\\\hline
+\end{longtable}
+Trục vít (số 19) là chi tiết có sẵn, không in.
+
+Một số mô hình 3D linh kiện trong hình vẽ được tải về từ các nguồn sau, dùng để kiểm tra kích thước và minh họa: NEMA~17 (FreeCAD-library, CC-BY 3.0); cảm biến E18-D80NK (Muhammad Rafli Ardiansyah, CC-BY 4.0); loadcell (CameronBrooks11, MIT); công tắc KW12-3 (joel bennett, GrabCAD); nút R16-503 (Mehmet Cılız, GrabCAD); aptomat (Matheus Frasson, GrabCAD); CPU 1214C (Liam, GrabCAD); TB6600 và kẹp ray (Claus Dieners, GrabCAD); nguồn 24~V (Juan Pablo Garcia Moreno, GrabCAD).
+
+\chapter{BỘ BẢN VẼ ĐIỆN}\label{pl:banve}
+Bộ bản vẽ gồm 9 tờ khổ A3, được thu nhỏ để in trên khổ A4:
+\begin{enumerate}
+\item Bố trí tấm đế, máy và bảng điện.
+\item Chi tiết gá công tắc hành trình và hộp nút.
+\item Sơ đồ khoan tấm đế.
+\item Danh mục vật tư.
+\item Nguyên lý: cấp nguồn, nối đất.
+\item Nguyên lý: ngõ vào, ngõ ra PLC.
+\item Nguyên lý: động cơ, loadcell, cảm biến.
+\item Số dây tại từng chân thiết bị.
+\item Bảng dây và trình tự đóng điện lần đầu.
+\end{enumerate}
+\includepdf[pages=-,pagecommand={\thispagestyle{plain}}]{hinh/ban_ve_a4.pdf}

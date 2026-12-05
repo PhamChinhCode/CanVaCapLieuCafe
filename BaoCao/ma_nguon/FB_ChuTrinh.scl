@@ -1,0 +1,254 @@
+// Trình tự cấp cốc - rót - đưa ra khay. Gọi trong OB1, trước FB_Truc.
+FUNCTION_BLOCK "FB_ChuTrinh"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR_INPUT
+      bChay : Bool;          // nút S1 hoặc nút trên WinCC
+      bDung : Bool;          // nút S2 hoặc nút trên WinCC
+      bXoaLoi : Bool;
+      bLayKhay : Bool;       // người vận hành xác nhận đã lấy cốc khỏi khay
+      bThuCong : Bool;
+      bNhapDia : Bool;
+      bNhapVitToi : Bool;
+      bNhapVitLui : Bool;
+      bTaiTram : Bool;       // B1: đĩa ở trạm
+      bCoCoc : Bool;         // B2: có cốc ở trạm rót
+      rCan : Real;           // khối lượng bột trên cân (g)
+      bLoiCan : Bool;
+      rViTriVit : Real;      // vị trí trục vít (độ)
+      bSanSang : Bool;
+      bDiaXong : Bool;
+      bDiaDung : Bool;
+      bVitDung : Bool;
+      bLoiTruc : Bool;
+      rMucDat : Real := 10.0;    // g
+      rNguongCham : Real := 3.0; // còn thiếu bao nhiêu gam thì rót chậm
+      rBu : Real := 0.9;         // dừng sớm (g)
+      rBotMin : Real := 25.0;    // bột tối thiểu còn trong phễu (g)
+   END_VAR
+   VAR_OUTPUT
+      rVanTocVit : Real;
+      bDiaTimGoc : Bool;
+      bDiaBuoc : Bool;
+      bDungDia : Bool;
+      rGocDia : Real;
+      rVanTocDia : Real;
+      nBuoc : Int;
+      nMaLoi : Int;          // 1 tìm gốc, 2 trượt bước, 3 hết cốc, 4 ít bột,
+                             // 5 rót quá lâu, 6 tín hiệu cân, 7 trục chuyển động
+      bKhayDay : Bool;
+      rDaRot : Real;         // lượng đang rót (g)
+      rKetQua : Real;        // khối lượng cốc vừa xong (g)
+      nSoCoc : Int;
+   END_VAR
+   VAR
+      tonBuoc : TON_TIME;
+      tonRot : TON_TIME;
+      nBuocCu : Int;
+      bDaNha : Bool;         // B1 đã nhả trong lượt quay
+      bVuaRot : Bool;
+      nHut : Int;            // số trạm liên tiếp không có cốc
+      nKhay : Int;
+      rW0 : Real;
+      rCanMoc : Real;        // mốc phát hiện kẹt
+      rViTriMoc : Real;
+      rViTriKet : Real;
+   END_VAR
+   VAR CONSTANT
+      VIT_NHANH : Real := 360.0;     // 60 vòng/phút
+      VIT_CHAM : Real := 108.0;      // 18 vòng/phút
+      DIA_NHANH : Real := 75.0;
+      DIA_CHAM : Real := 20.0;
+      GOC_BU : Real := 12.375;       // 55 xung, chỉnh trên máy thật
+      VONG_KET : Real := 432.0;      // 1,2 vòng
+      GIAM_KET : Real := 0.5;        // g, lớn hơn 2 nấc của ngõ analog
+   END_VAR
+BEGIN
+   // Thời gian đã ở trong bước hiện tại
+   #tonBuoc(IN := #nBuoc = #nBuocCu, PT := T#1h);
+   #nBuocCu := #nBuoc;
+   #tonRot(IN := #nBuoc >= 50 AND #nBuoc <= 62, PT := T#40s);
+
+   // Mặc định không ra lệnh; từng bước đặt lại lệnh của mình
+   #rVanTocVit := 0.0;
+   #bDiaTimGoc := FALSE;
+   #bDiaBuoc := FALSE;
+   #bDungDia := FALSE;
+
+   IF #bLayKhay THEN
+      #nKhay := 0;
+   END_IF;
+   #bKhayDay := #nKhay >= 3;
+
+   IF #nBuoc <> 0 AND #nBuoc <> 900 THEN
+      IF #bLoiCan THEN
+         #nMaLoi := 6;
+         #nBuoc := 900;
+      ELSIF #bLoiTruc THEN
+         #nMaLoi := 7;
+         #nBuoc := 900;
+      ELSIF #tonRot.Q THEN
+         #nMaLoi := 5;
+         #nBuoc := 900;
+      END_IF;
+   END_IF;
+   IF #bDung THEN
+      #bDungDia := TRUE;
+      IF #nBuoc <> 900 THEN
+         #nBuoc := 0;
+      END_IF;
+   END_IF;
+
+   CASE #nBuoc OF
+      0:  // Chờ, hoặc chạy thủ công
+         IF #bThuCong THEN
+            IF #bNhapDia AND #bVitDung THEN
+               #bDiaBuoc := TRUE;
+               #rGocDia := 90.0;
+               #rVanTocDia := #DIA_NHANH;
+            ELSIF #bNhapVitToi AND #bDiaDung THEN
+               #rVanTocVit := #VIT_CHAM;
+            ELSIF #bNhapVitLui AND #bDiaDung THEN
+               #rVanTocVit := -#VIT_CHAM;
+            END_IF;
+         ELSIF #bChay AND NOT #bDung AND #bSanSang THEN
+            #nMaLoi := 0;
+            #nHut := 0;
+            #bVuaRot := FALSE;
+            #bDaNha := FALSE;
+            #nBuoc := 10;
+         END_IF;
+
+      10: // Tìm gốc: quay chậm tới khi B1 nhả rồi nhấn
+         #bDiaTimGoc := TRUE;
+         #rVanTocDia := #DIA_CHAM;
+         IF NOT #bTaiTram THEN
+            #bDaNha := TRUE;
+         ELSIF #bDaNha THEN
+            #bDiaTimGoc := FALSE;
+            #nBuoc := 11;
+         END_IF;
+         IF #tonBuoc.ET > T#10s THEN
+            #nMaLoi := 1;
+            #nBuoc := 900;
+         END_IF;
+
+      11: // Chạy thêm góc bù để đĩa đứng giữa trạm
+         #bDiaBuoc := TRUE;
+         #rGocDia := #GOC_BU;
+         #rVanTocDia := #DIA_CHAM;
+         IF #bDiaXong THEN
+            #nBuoc := 19;
+         END_IF;
+
+      19: // Chờ đủ điều kiện quay đĩa
+         IF NOT #bKhayDay AND #bVitDung THEN
+            #bDaNha := FALSE;
+            #nBuoc := 20;
+         END_IF;
+
+      20: // Quay 90 độ, kiểm tra B1 đã nhả rồi nhấn lại
+         #bDiaBuoc := TRUE;
+         #rGocDia := 90.0;
+         #rVanTocDia := #DIA_NHANH;
+         IF NOT #bTaiTram THEN
+            #bDaNha := TRUE;
+         END_IF;
+         IF #bDiaXong THEN
+            IF #bDaNha AND #bTaiTram THEN
+               IF #bVuaRot THEN
+                  #nKhay := #nKhay + 1;
+                  #bVuaRot := FALSE;
+               END_IF;
+               #nBuoc := 30;
+            ELSE
+               #nMaLoi := 2;
+               #nBuoc := 900;
+            END_IF;
+         END_IF;
+
+      30: // Đĩa đã dừng, đọc cảm biến cốc
+         IF #tonBuoc.ET >= T#200ms THEN
+            IF #bCoCoc THEN
+               #nHut := 0;
+               #nBuoc := 40;
+            ELSE
+               #nHut := #nHut + 1;
+               IF #nHut >= 4 THEN
+                  #nMaLoi := 3;
+                  #nBuoc := 900;
+               ELSE
+                  #nBuoc := 19;
+               END_IF;
+            END_IF;
+         END_IF;
+
+      40: // Chờ cân ổn định, lưu khối lượng đầu
+         IF #tonBuoc.ET >= T#500ms THEN
+            IF #rCan < #rBotMin THEN
+               #nMaLoi := 4;
+               #nBuoc := 900;
+            ELSE
+               #rW0 := #rCan;
+               #rDaRot := 0.0;
+               #rCanMoc := #rCan;
+               #rViTriMoc := #rViTriVit;
+               #nBuoc := 50;
+            END_IF;
+         END_IF;
+
+      50, 60: // Rót nhanh (50), rót chậm (60)
+         #rDaRot := #rW0 - #rCan;
+         IF #rMucDat - #rDaRot <= #rBu THEN
+            #nBuoc := 70;
+         ELSE
+            IF #nBuoc = 60 OR #rMucDat - #rDaRot <= #rNguongCham THEN
+               #rVanTocVit := #VIT_CHAM;
+               #nBuoc := 60;
+            ELSE
+               #rVanTocVit := #VIT_NHANH;
+            END_IF;
+            // Phát hiện kẹt theo số vòng quay
+            IF #rCanMoc - #rCan > #GIAM_KET THEN
+               #rCanMoc := #rCan;
+               #rViTriMoc := #rViTriVit;
+            ELSIF #rViTriVit - #rViTriMoc > #VONG_KET THEN
+               #rViTriKet := #rViTriVit;
+               #nBuoc := 61;
+            END_IF;
+         END_IF;
+
+      61: // Lùi nửa vòng để phá vòm
+         #rVanTocVit := -#VIT_NHANH;
+         IF #rViTriVit <= #rViTriKet - 180.0 THEN
+            #nBuoc := 62;
+         END_IF;
+
+      62: // Tiến bù lại nửa vòng rồi rót tiếp
+         #rVanTocVit := #VIT_NHANH;
+         #rDaRot := #rW0 - #rCan;
+         IF #rMucDat - #rDaRot <= #rBu THEN
+            #nBuoc := 70;
+         ELSIF #rViTriVit >= #rViTriKet THEN
+            #rCanMoc := #rCan;
+            #rViTriMoc := #rViTriVit;
+            #nBuoc := 50;
+         END_IF;
+
+      70: // Vít dừng, chờ bột rơi hết và cân ổn định
+         IF #bVitDung AND #tonBuoc.ET >= T#800ms THEN
+            #rKetQua := #rW0 - #rCan;
+            #rDaRot := #rKetQua;
+            #nSoCoc := #nSoCoc + 1;
+            #bVuaRot := TRUE;
+            #nBuoc := 19;
+         END_IF;
+
+      900: // Lỗi: dừng cả hai trục, chờ xóa lỗi
+         #bDungDia := TRUE;
+         IF #bXoaLoi THEN
+            #nMaLoi := 0;
+            #nBuoc := 0;
+         END_IF;
+   END_CASE;
+END_FUNCTION_BLOCK

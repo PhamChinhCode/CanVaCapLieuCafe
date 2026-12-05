@@ -1,0 +1,52 @@
+// Đọc cân: lọc trung bình trượt 8 mẫu, đổi ra gam.
+// Gọi trong OB30, chu kỳ 20 ms.
+FUNCTION_BLOCK "FB_Can"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR_INPUT
+      iTho : Int;            // IW64, 0..27648 ứng với 0..10 V
+      bLayKhong : Bool;      // lấy điểm 0 khi phễu rỗng
+      bHieuChuan : Bool;     // lấy hệ số khi đã đặt quả cân vào phễu
+      rQuaCan : Real := 100.0;   // khối lượng quả cân (g)
+   END_VAR
+   VAR_OUTPUT
+      rGam : Real;           // khối lượng bột trên cân (g)
+      bLoi : Bool;           // tín hiệu ra ngoài dải
+   END_VAR
+   VAR RETAIN
+      rKhong : Real := 0.0;
+      rHeSo : Real := 0.007234;  // 200 / 27648
+   END_VAR
+   VAR
+      aMau : Array[0..7] of Real;
+      nViTri : Int;
+      bKhongCu : Bool;
+      bChuanCu : Bool;
+   END_VAR
+   VAR_TEMP
+      i : Int;
+      rTong : Real;
+      rTB : Real;
+   END_VAR
+BEGIN
+   #bLoi := #iTho < -500 OR #iTho > 27648;
+
+   #aMau[#nViTri] := INT_TO_REAL(#iTho);
+   #nViTri := (#nViTri + 1) MOD 8;
+   #rTong := 0.0;
+   FOR #i := 0 TO 7 DO
+      #rTong := #rTong + #aMau[#i];
+   END_FOR;
+   #rTB := #rTong / 8.0;
+
+   IF #bLayKhong AND NOT #bKhongCu THEN
+      #rKhong := #rTB;
+   END_IF;
+   IF #bHieuChuan AND NOT #bChuanCu AND #rTB - #rKhong > 1000.0 THEN
+      #rHeSo := #rQuaCan / (#rTB - #rKhong);
+   END_IF;
+   #bKhongCu := #bLayKhong;
+   #bChuanCu := #bHieuChuan;
+
+   #rGam := (#rTB - #rKhong) * #rHeSo;
+END_FUNCTION_BLOCK

@@ -1,0 +1,98 @@
+% ---------- Trang, phông chữ, giãn dòng (theo các báo cáo mẫu: trái 3, còn lại 2 cm; Times New Roman 13) ----------
+\usepackage[left=3cm,right=2cm,top=2cm,bottom=2cm,includefoot,footskip=1cm]{geometry}
+\usepackage[fontsize=13pt]{fontsize}
+\usepackage{amsmath}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+\IfFontExistsTF{Consolas}{\setmonofont[Scale=0.9]{Consolas}}{\setmonofont[Scale=0.85]{DejaVu Sans Mono}}
+\setmathfont{texgyretermes-math.otf}
+\usepackage{setspace}\setstretch{1.35}
+\usepackage{indentfirst}
+\setlength{\parindent}{1.27cm}
+\setlength{\parskip}{4pt}
+\usepackage[none]{hyphenat}
+\emergencystretch=3em
+
+% ---------- Hình, bảng ----------
+\usepackage{graphicx}\graphicspath{{hinh/}}
+\usepackage{array,tabularx,longtable,multirow}
+\usepackage{pdfpages}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=1.27cm}
+\setlist[itemize,1]{label=--}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\renewcommand{\arraystretch}{1.15}
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}\renewcommand{\floatpagefraction}{0.75}
+% chữ trong bảng: 12 pt, giãn dòng đơn
+\newcommand{\cobang}{\linespread{1.05}\fontsize{12pt}{14pt}\selectfont}
+\usepackage{etoolbox}
+\AtBeginEnvironment{tabularx}{\cobang}
+\AtBeginEnvironment{tabular}{\cobang}
+\AtBeginEnvironment{longtable}{\cobang}
+
+\usepackage[font={it,stretch=1.1},labelfont=it,labelsep=colon,justification=centering]{caption}
+\captionsetup[table]{position=top,skip=5pt}
+\captionsetup[figure]{skip=6pt}
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+
+% ---------- Tiêu đề ----------
+\usepackage{titlesec,titletoc}
+\renewcommand{\chaptername}{CHƯƠNG}
+\titleformat{\chapter}[block]{\bfseries\fontsize{14pt}{20pt}\selectfont\filcenter}{CHƯƠNG \thechapter:}{0.4em}{}
+\titlespacing*{\chapter}{0pt}{-12pt}{12pt}
+\titleformat{\section}{\bfseries}{\thesection.}{0.4em}{}
+\titlespacing*{\section}{0pt}{9pt}{5pt}
+\titleformat{\subsection}{\bfseries\itshape}{\thesubsection.}{0.4em}{}
+\titlespacing*{\subsection}{0pt}{6pt}{4pt}
+\setcounter{secnumdepth}{2}\setcounter{tocdepth}{2}
+% nhãn là số thì ghi CHƯƠNG, là chữ cái thì ghi PHỤ LỤC
+\titlecontents{chapter}[0pt]{\addvspace{3pt}}{\ifnum0<0\thecontentslabel\relax CHƯƠNG\else PHỤ LỤC\fi\ \thecontentslabel: }{}{\titlerule*[0.4pc]{.}\contentspage}
+\titlecontents{section}[0.6cm]{}{\thecontentslabel. }{}{\titlerule*[0.4pc]{.}\contentspage}
+\titlecontents{subsection}[1.2cm]{}{\thecontentslabel. }{}{\titlerule*[0.4pc]{.}\contentspage}
+\titlecontents{figure}[0pt]{}{Hình \thecontentslabel: }{}{\titlerule*[0.4pc]{.}\contentspage}
+\titlecontents{table}[0pt]{}{Bảng \thecontentslabel: }{}{\titlerule*[0.4pc]{.}\contentspage}
+
+% phụ lục: đổi chữ CHƯƠNG thành PHỤ LỤC ở tiêu đề
+\newcommand{\dinhdangphuluc}{%
+  \titleformat{\chapter}[block]{\bfseries\fontsize{14pt}{20pt}\selectfont\filcenter}{PHỤ LỤC \thechapter:}{0.4em}{}}
+
+% mục lớn không đánh số, có trong mục lục
+\newcommand{\muclon}[1]{\chapter*{#1}\phantomsection\addcontentsline{toc}{chapter}{#1}}
+\makeatletter
+\newcommand{\mucluc}{\chapter*{MỤC LỤC}\@starttoc{toc}}
+\newcommand{\danhmucbang}{\muclon{DANH MỤC CÁC BẢNG}{\setstretch{1.15}\@starttoc{lot}}}
+\newcommand{\danhmuchinh}{\muclon{DANH MỤC CÁC HÌNH}{\setstretch{1.15}\@starttoc{lof}}}
+\makeatother
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\thepage}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\thepage}}
+\setlength{\headheight}{16pt}
+
+% ---------- Khung bìa, mã nguồn ----------
+\usepackage{xcolor}
+\usepackage{tikz} % chỉ dùng cho khung trang bìa
+\usepackage{fancyvrb}
+\newcommand{\manguon}[2][]{\VerbatimInput[fontsize=\fontsize{9pt}{11pt}\selectfont,numbers=left,numbersep=6pt,frame=single,framerule=0.3pt,xleftmargin=8mm,baselinestretch=1,#1]{ma_nguon/#2}}
+
+\usepackage{cite}
+\usepackage[hidelinks,unicode]{hyperref}
+\usepackage{xurl}
+
+% ---------- CHỖ CẦN BỔ SUNG: tìm "\canbosung" và "\hinhcho" trong các tệp chương ----------
+\newcommand{\canbosung}[1]{\textcolor{red}{[Cần bổ sung: #1]}}
+\newcommand{\hinhcho}[2][5cm]{\fcolorbox{red}{red!4}{\begin{minipage}[c][#1][c]{0.82\textwidth}\centering\color{red}[Chèn ảnh: #2]\end{minipage}}}
+\newcommand{\trong}{\textcolor{red}{\ldots}}
+
+% ---------- Thông tin đồ án ----------
+\newcommand{\tensv}{Nguyễn Duy Linh}
+\newcommand{\masv}{DTC235140132}
+\newcommand{\lop}{CNTĐH.K22A}
+\newcommand{\gvhd}{ThS. Phạm Thị Hồng Anh}
+\newcommand{\tendetai}{Thiết kế, xây dựng mô hình hệ thống cấp liệu và cân định lượng cà phê tự động sử dụng PLC S7-1200}
+\newcommand{\thangnam}{tháng 12 năm 2026}

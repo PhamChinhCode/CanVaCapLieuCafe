@@ -1,0 +1,213 @@
+\chapter{THỬ NGHIỆM VÀ ĐÁNH GIÁ KẾT QUẢ}
+\label{ch:thunghiem}
+
+Việc kiểm tra được chia làm hai phần. Phần thứ nhất thực hiện trên máy tính, gồm mô phỏng chuyển động của cốc, mô phỏng dòng bột và kiểm tra logic chương trình. Phần thứ hai thực hiện trên mô hình thật, gồm hiệu chuẩn, vận hành thử và đo sai số. Số liệu của hai phần được trình bày riêng, không trộn lẫn.
+
+\section{Kiểm tra trên máy tính}
+\subsection{Mô phỏng cấp cốc}
+Chuyển động của cốc được mô phỏng bằng bộ mô phỏng vật lý MuJoCo~\cite{mujoco}, biên dạng va chạm lấy từ chính mô hình CAD. Một lượt thử được coi là đạt khi mọi cốc đều đứng thẳng ở trạm rót và ra tới khay. Ma sát giữa nhựa in và cốc chưa đo được nên được thay đổi trong một dải giá trị (Bảng~\ref{tab:mscoc}).
+
+\begin{table}[htbp]\centering\caption{Kết quả mô phỏng cấp cốc theo hệ số ma sát}\label{tab:mscoc}
+\begin{tabular}{|c|c|c|}
+\hline\textbf{Hệ số ma sát}&\textbf{Lượt 3 cốc}&\textbf{Lượt 4 cốc}\\\hline
+0,10&3/3 đạt&chưa thử\\\hline 0,20&3/3 đạt&4/4 đạt\\\hline 0,25&3/3 đạt&chưa thử\\\hline 0,30&3/3 đạt&4/4 đạt\\\hline 0,35&kẹt ở ngõ vào&chưa thử\\\hline
+\end{tabular}
+\end{table}
+
+Cơ cấu làm việc được khi ma sát không quá 0,30. Nhựa in trơn nằm quanh ngưỡng này, vì vậy mặt máng vào, bậc rơi và sàn ở ngõ vào cần mài nhẵn hoặc dán băng PTFE. Mô-men lớn nhất trên trục đĩa khi ma sát bằng 0,30 là 0,033~N·m, là số liệu đã dùng để chọn động cơ ở mục~\ref{sec:tinhdia}.
+
+\subsection{Mô phỏng rót bột theo cân}
+\label{sec:mophongbot}
+Bột được mô phỏng theo phương pháp phần tử rời rạc~\cite{dem}: bột được thay bằng vài nghìn viên đường kính khoảng 3~mm, mỗi viên đại diện cho một cụm bột, giữa các viên có ma sát và lực dính. \textit{Độ dính} được định nghĩa là tỉ số giữa lực dính của hai viên và trọng lượng một viên. Thuật toán rót trong mô phỏng giống thuật toán ở Chương~\ref{ch:thietke}: nhanh 60~vòng/phút, chậm 18~vòng/phút khi còn thiếu 3~g; lượng bù dùng trong mô phỏng là 0,6~g. Hình~\ref{fig:khunghinh} là hai khung hình và Hình~\ref{fig:dothi} là khối lượng bột trên cân trong một lượt rót ba cốc.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.8\textwidth]{khung_mo_phong_1.png}\\[2mm]
+\includegraphics[width=.8\textwidth]{khung_mo_phong_2.png}
+\caption{Mô phỏng: đang rót cốc thứ hai (trên) và sau khi rót xong ba cốc (dưới)}\label{fig:khunghinh}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.95\textwidth]{do_thi_mo_phong.pdf}
+\caption{Khối lượng bột trên cân trong mô phỏng rót ba cốc, mức đặt 10 g}\label{fig:dothi}
+\end{figure}
+
+Trên đồ thị, khối lượng giảm thành từng nấc chứ không đều, vì bột rơi khỏi cửa xả theo từng đợt mỗi khi mép cánh vít đi qua. Hiện tượng này giải thích vì sao cần rót chậm ở cuối và vì sao luôn còn sai số ngẫu nhiên giữa các cốc. Kết quả của hai lượt ở Bảng~\ref{tab:kqmp}.
+
+\begin{table}[htbp]\centering\caption{Kết quả mô phỏng rót bột, mức đặt 10 g, độ dính 2, lượng bù 0,6 g}\label{tab:kqmp}
+\begin{tabular}{|c|c|c|c|}
+\hline\textbf{Lượt}&\textbf{Cốc}&\textbf{Khối lượng trong cốc (g)}&\textbf{Sai số (g)}\\\hline
+\multirow{3}{*}{1}&1&10,24&+0,24\\\cline{2-4}&2&10,79&+0,79\\\cline{2-4}&3&10,53&+0,53\\\hline
+\multirow{3}{*}{2}&1&10,21&+0,21\\\cline{2-4}&2&10,32&+0,32\\\cline{2-4}&3&10,09&+0,09\\\hline
+\multicolumn{3}{|c|}{\textbf{Sai số trung bình}}&\textbf{+0,36}\\\hline
+\end{tabular}
+\end{table}
+
+Cả sáu cốc đều dư, trung bình 0,36~g. Vì vậy lượng bù ban đầu của mô hình được nâng từ 0,6~g lên khoảng $0{,}6+0{,}36\approx0{,}9$~g. Sau khi trừ phần dư trung bình, sai số còn lại nằm trong khoảng từ $-0{,}27$ tới $+0{,}43$~g, nằm trong giới hạn $\pm0{,}5$~g. Trong lượt 1, thời gian rót mỗi cốc là 3,1--4,5~s, phù hợp với giá trị 3,7~s tính theo công thức~\eqref{eq:trot}.
+
+\subsection{Ảnh hưởng của độ dính của bột}
+Một loạt mô phỏng khác được chạy ở giai đoạn thiết kế, với trục vít Ø34~mm và miệng phễu $18\times18$~mm, để xem ảnh hưởng của độ dính (Bảng~\ref{tab:dodinh}). Kết quả này chỉ dùng để thấy xu hướng, không phải số liệu của kết cấu cuối cùng.
+
+\begin{table}[htbp]\caption{Ảnh hưởng của độ dính và kích thước miệng phễu (mô phỏng, trục vít Ø34 mm, mức đặt 10 g)}\label{tab:dodinh}
+\begin{tabularx}{\textwidth}{|C{2cm}|L|L|}
+\hline\textbf{Độ dính}&\textbf{Miệng $18\times18$ mm}&\textbf{Miệng $28\times28$ mm}\\\hline
+2&10,36 / 10,06 / 10,08~g&chưa thử\\\hline
+3&10,07 / 10,02 / 9,87~g&chưa thử\\\hline
+4&Chảy chậm, gần kẹt; cốc đầu 9,56~g, mất 14~s&10,50 / 11,45 / 10,40~g\\\hline
+5&Kẹt, bột tạo vòm ở miệng&9,90 / 9,84 / 10,03~g\\\hline
+\end{tabularx}
+\end{table}
+
+Miệng nhỏ dễ tắc khi bột dính; miệng lớn khó tắc hơn nhưng có trường hợp rót dư nhiều hơn. Kết cấu cuối chọn miệng $20\times20$~mm và giới hạn vật liệu là bột xay vừa hoặc thô, khô, tơi. Nếu bột thực tế bị tắc thì chỉ cần in lại nắp buồng vít với miệng rộng hơn.
+
+\subsection{Kiểm tra logic chương trình}
+Trước khi nạp vào PLC, hai khối FB\_Can và FB\_ChuTrinh được dịch tự động từ mã SCL sang Python và chạy với một mô hình máy đơn giản: trục vít cho 3,76~g/vòng, bột rơi trễ 0,3~s, ngõ vào tương tự có 1024 nấc trên thang 200~g, nhiễu đo có độ lệch chuẩn 0,1~g. Mục đích là kiểm tra trình tự và phản ứng khi có lỗi, không thay cho việc chạy thử trên PLC. Kết quả ở Bảng~\ref{tab:logic}.
+
+\begin{table}[htbp]\caption{Kết quả kiểm tra logic chương trình trên máy tính}\label{tab:logic}
+\begin{tabularx}{\textwidth}{|C{1cm}|L|L|C{1.5cm}|}
+\hline\textbf{STT}&\textbf{Tình huống}&\textbf{Phản ứng của chương trình}&\textbf{Đánh giá}\\\hline
+1&Chạy liên tục, không lấy khay&Khay đủ 3 cốc, cốc thứ tư rót xong thì chờ&Đạt\\\hline
+2&Xác nhận đã lấy khay&Chạy tiếp, không cần nhấn CHẠY lại&Đạt\\\hline
+3&Nhấn DỪNG khi đang chạy&Hai trục dừng, về bước 0&Đạt\\\hline
+4&Không có cốc trên máng&Thử 4 trạm rồi báo lỗi 3, không rót bột&Đạt\\\hline
+5&Đĩa trượt 20° trong một lượt quay&Báo lỗi 2&Đạt\\\hline
+6&Công tắc hành trình không tác động&Báo lỗi 1&Đạt\\\hline
+7&Bột tạo vòm, vỡ khi vít lùi&Vít lùi một lần rồi rót tiếp&Đạt\\\hline
+8&Bột tắc hẳn&Vít lùi nhiều lần, quá 40~s báo lỗi 5&Đạt\\\hline
+9&Phễu chỉ còn 20~g bột&Báo lỗi 4, không rót&Đạt\\\hline
+10&Tín hiệu cân vượt dải&Báo lỗi 6, dừng hai trục&Đạt\\\hline
+\end{tabularx}
+\end{table}
+
+Ngoài ra, chương trình được chạy 120 cốc ở bốn mức 5, 10, 15 và 20~g. Không có lúc nào hai trục cùng quay. Sai số trung bình ở bốn mức từ $-0{,}46$ tới $-0{,}48$~g, gần như không đổi theo mức đặt. Sai số này âm vì trong mô hình đơn giản bột chảy đều, lượng rơi thêm ít hơn mức bù 0,9~g; mô phỏng hạt ở mục~\ref{sec:mophongbot} lại cho lượng rơi thêm lớn hơn. Từ đó rút ra hai nhận xét: lượng bù chỉ xác định được chính xác trên máy thật, và một lượng bù duy nhất dùng được cho nhiều mức đặt.
+
+\section{Hiệu chuẩn và hiệu chỉnh trên mô hình}
+\subsection{Hiệu chuẩn cân}
+Cân được hiệu chuẩn theo hai điểm:
+\begin{enumerate}
+\item Để phễu rỗng, chờ ít nhất 10 phút sau khi cấp điện cho module ổn định nhiệt, nhấn \textit{Lấy không}.
+\item Đặt quả cân 100~g vào phễu, nhập khối lượng quả cân, nhấn \textit{Hiệu chuẩn}.
+\item Đặt lần lượt các quả cân khác để kiểm tra độ tuyến tính, ghi vào Bảng~\ref{tab:hieuchuan}.
+\end{enumerate}
+
+\begin{table}[htbp]\centering\caption{Kết quả kiểm tra cân sau khi hiệu chuẩn}\label{tab:hieuchuan}
+\begin{tabular}{|c|c|c|c|}
+\hline\textbf{Quả cân (g)}&\textbf{Đọc khi tăng tải (g)}&\textbf{Đọc khi giảm tải (g)}&\textbf{Sai số lớn nhất (g)}\\\hline
+0&\trong&\trong&\trong\\\hline 20&\trong&\trong&\trong\\\hline 50&\trong&\trong&\trong\\\hline 100&\trong&\trong&\trong\\\hline 150&\trong&\trong&\trong\\\hline
+\end{tabular}
+\end{table}
+\canbosung{số liệu đo của Bảng~\ref{tab:hieuchuan} và nhận xét về độ tuyến tính, độ trễ}
+
+\subsection{Hiệu chỉnh đĩa quay và cảm biến}
+\begin{itemize}
+\item Chỉnh độ sâu nhấn của công tắc hành trình khi đĩa đứng ở trạm: nghe tiếng tách rồi đẩy thêm 0,5--1~mm.
+\item Cho máy tìm gốc nhiều lần, chỉnh góc bù để tâm cốc trùng tâm cửa xả.
+\item Chỉnh độ nhạy cảm biến cốc vào giữa hai ngưỡng có cốc và không có cốc.
+\end{itemize}
+Giá trị góc bù sau khi chỉnh: \trong~độ.
+
+\subsection{Hiệu chỉnh lượng bù}
+\label{sec:chinhbu}
+Sau khi mồi trục vít khoảng 3--4~s tới khi bột ra đều ở cửa xả, rót thử 10 cốc ở mức 10~g, cân lại từng cốc bằng cân tiểu ly độ phân giải 0,01~g rồi tính sai số trung bình $\overline{e}$. Lượng bù mới là
+\begin{equation}
+b_{\text{mới}}=b_{\text{cũ}}+\overline{e}.
+\end{equation}
+Lặp lại tới khi $|\overline{e}|$ nhỏ hơn 0,1~g. Giá trị lượng bù sau khi chỉnh: \trong~g.
+
+\section{Vận hành thử}
+Mô hình được chạy ở chế độ thủ công trước, sau đó mới chạy tự động. Các hạng mục kiểm tra ở Bảng~\ref{tab:vanhanh}.
+
+\begin{table}[htbp]\caption{Các hạng mục vận hành thử trên mô hình}\label{tab:vanhanh}
+\begin{tabularx}{\textwidth}{|C{1cm}|L|L|C{2cm}|}
+\hline\textbf{STT}&\textbf{Hạng mục}&\textbf{Tiêu chí đạt}&\textbf{Kết quả}\\\hline
+1&Thủ công: đĩa quay từng bước&20 bước liên tiếp dừng đúng trạm&\trong\\\hline
+2&Thủ công: vít quay tới, quay lùi&Đúng chiều, không kêu, không nóng bất thường&\trong\\\hline
+3&Tìm gốc sau khi đóng điện&5 lần liên tiếp đúng trạm&\trong\\\hline
+4&Tự động: chạy 3 cốc&Cốc vào, rót, ra khay không cần can thiệp&\trong\\\hline
+5&Hết cốc&Báo lỗi 3, không rót bột ra ngoài&\trong\\\hline
+6&Giữ đĩa khi đang quay&Báo lỗi 2&\trong\\\hline
+7&Nút DỪNG, nút trên WinCC&Máy dừng ở mọi bước&\trong\\\hline
+8&Chạy liên tục 30 phút&Không lỗi; ghi nhiệt độ động cơ và driver&\trong\\\hline
+\end{tabularx}
+\end{table}
+\canbosung{kết quả của Bảng~\ref{tab:vanhanh} và ảnh mô hình đang chạy}
+
+\section{Thử nghiệm cân định lượng}
+\subsection{Phương pháp đo và xử lý số liệu}
+Ở mỗi mức đặt 5, 10, 15 và 20~g, rót $n=10$ cốc liên tiếp. Mỗi cốc được cân trước và sau khi rót bằng cân tiểu ly độ phân giải 0,01~g; hiệu hai lần cân là khối lượng thực $m_i$. Thời gian rót đọc từ PLC. Các đại lượng đánh giá gồm:
+\begin{align}
+&\text{Sai số từng cốc:}& e_i&=m_i-m_{\text{đ}},\\
+&\text{Khối lượng trung bình:}& \overline{m}&=\frac1n\sum_{i=1}^{n}m_i,\\
+&\text{Độ lệch chuẩn:}& \sigma&=\sqrt{\frac{1}{n-1}\sum_{i=1}^{n}\left(m_i-\overline{m}\right)^2},\\
+&\text{Sai số tương đối trung bình:}& \delta&=\frac{\left|\overline{m}-m_{\text{đ}}\right|}{m_{\text{đ}}}\cdot100\%.
+\end{align}
+Sai số trung bình cho biết lượng bù đã đúng chưa; độ lệch chuẩn cho biết độ ổn định giữa các cốc và không thể khử bằng cách chỉnh lượng bù.
+
+\subsection{Kết quả đo}
+Khối lượng thực của từng cốc ghi ở Bảng~\ref{tab:ketquado}; các đại lượng đánh giá tính từ bảng này được tổng hợp ở Bảng~\ref{tab:tonghop}.
+
+\begin{table}[htbp]\centering\caption{Khối lượng thực của từng cốc (g)}\label{tab:ketquado}
+\begin{tabular}{|c|c|c|c|c|}
+\hline\textbf{Lần}&\textbf{Đặt 5 g}&\textbf{Đặt 10 g}&\textbf{Đặt 15 g}&\textbf{Đặt 20 g}\\\hline
+1&\trong&\trong&\trong&\trong\\\hline 2&\trong&\trong&\trong&\trong\\\hline 3&\trong&\trong&\trong&\trong\\\hline 4&\trong&\trong&\trong&\trong\\\hline 5&\trong&\trong&\trong&\trong\\\hline
+6&\trong&\trong&\trong&\trong\\\hline 7&\trong&\trong&\trong&\trong\\\hline 8&\trong&\trong&\trong&\trong\\\hline 9&\trong&\trong&\trong&\trong\\\hline 10&\trong&\trong&\trong&\trong\\\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]\centering\caption{Tổng hợp kết quả cân định lượng}\label{tab:tonghop}
+\begin{tabular}{|l|c|c|c|c|}
+\hline\textbf{Đại lượng}&\textbf{5 g}&\textbf{10 g}&\textbf{15 g}&\textbf{20 g}\\\hline
+Khối lượng trung bình (g)&\trong&\trong&\trong&\trong\\\hline
+Độ lệch chuẩn (g)&\trong&\trong&\trong&\trong\\\hline
+Sai số lớn nhất (g)&\trong&\trong&\trong&\trong\\\hline
+Sai số tương đối trung bình (\%)&\trong&\trong&\trong&\trong\\\hline
+Thời gian rót trung bình (s)&\trong&\trong&\trong&\trong\\\hline
+Số cốc trong giới hạn $\pm0{,}5$ g&\trong&\trong&\trong&\trong\\\hline
+\end{tabular}
+\end{table}
+\canbosung{số liệu đo, đồ thị sai số theo mức đặt và nhận xét so với yêu cầu $\pm0{,}5$~g, năng suất 6 cốc/phút}
+
+\section{Đánh giá hệ thống}
+\subsection{Đánh giá theo yêu cầu}
+Bảng~\ref{tab:doichieu} đối chiếu yêu cầu kỹ thuật với kết quả tính toán, mô phỏng và kết quả đo.
+
+\begin{table}[htbp]\caption{Đối chiếu với yêu cầu kỹ thuật}\label{tab:doichieu}
+\begin{tabularx}{\textwidth}{|P{3cm}|P{3.4cm}|L|P{2.4cm}|}
+\hline\textbf{Chỉ tiêu}&\textbf{Yêu cầu}&\textbf{Tính toán, mô phỏng}&\textbf{Đo trên mô hình}\\\hline
+Sai số mỗi cốc&$\pm0{,}5$~g&$-0{,}27$ tới $+0{,}43$~g sau khi trừ sai số trung bình (6 cốc, mức 10~g)&\trong\\\hline
+Năng suất ở 10~g&$\ge6$ cốc/phút&khoảng 9 cốc/phút&\trong\\\hline
+Dải khối lượng&5--20~g&Logic chạy đúng ở 5, 10, 15, 20~g&\trong\\\hline
+Độ phân giải cân&nhỏ hơn 0,5~g&khoảng 0,2~g&\trong\\\hline
+Kích thước tấm đế&$\le$~1500\,$\times$\,400~mm&$760\times400$~mm&\trong\\\hline
+\end{tabularx}
+\end{table}
+
+\subsection{Các nguồn sai số}
+\label{sec:nguonsaiso}
+\begin{itemize}
+\item \textbf{Độ phân giải của ngõ vào tương tự:} mỗi nấc khoảng 0,2~g, ảnh hưởng ở cả hai lần đọc $W_0$ và $W$.
+\item \textbf{Bột rơi không đều:} bột rời cửa xả theo từng đợt, gây sai số ngẫu nhiên giữa các cốc.
+\item \textbf{Rung động và lực kéo của dây động cơ M2:} tác dụng trực tiếp lên phần treo trên loadcell.
+\item \textbf{Độ rã và độ trôi:} điểm không của loadcell và module thay đổi theo nhiệt độ; ảnh hưởng nhỏ trong vài giây rót nhưng làm sai lượng bột còn lại hiển thị trên giao diện.
+\item \textbf{Tính chất bột:} độ ẩm, cỡ hạt và mức rang thay đổi làm lượng rơi thêm thay đổi.
+\end{itemize}
+
+\subsection{Ưu điểm}
+\begin{itemize}
+\item Cân theo khối lượng giảm nên cốc không cần tách khỏi đĩa, cơ cấu chuyển cốc đơn giản.
+\item Cốc tự trượt vào và ra nhờ trọng lượng, chỉ cần hai động cơ cho toàn bộ chu trình.
+\item Phát hiện được trượt bước mà không cần encoder; có chống kẹt bột tự động.
+\item Chương trình chia khối, dạng máy trạng thái, dễ theo dõi và sửa đổi.
+\item Hồ sơ thiết kế đầy đủ: mô hình 3D, bản vẽ điện, bảng dây, mã nguồn.
+\end{itemize}
+
+\subsection{Hạn chế}
+\begin{itemize}
+\item Độ phân giải phép cân bị giới hạn bởi ngõ vào tương tự 10 bit của CPU.
+\item Khay chỉ chứa 3 cốc và không có cảm biến khay, người vận hành phải xác nhận đã lấy cốc.
+\item Phải dừng cân khi thêm bột vào phễu.
+\item Nhựa in thông thường không đạt yêu cầu tiếp xúc thực phẩm nên mô hình không dùng để làm sản phẩm cho người uống.
+\item Nút DỪNG không cắt nguồn; mô hình chưa có mạch dừng khẩn cấp riêng.
+\end{itemize}
+
+\section{Kết luận chương 4}
+Chương 4 đã trình bày kết quả kiểm tra thiết kế trên máy tính. Cơ cấu cấp cốc làm việc khi hệ số ma sát không quá 0,30; thuật toán rót cho sai số trung bình +0,36~g ở lượng bù 0,6~g, từ đó chọn lượng bù ban đầu 0,9~g; chương trình phản ứng đúng trong 10 tình huống vận hành và lỗi. Quy trình hiệu chuẩn, vận hành thử và đo sai số trên mô hình cũng đã được xây dựng. \canbosung{tóm tắt kết quả đo trên mô hình thật}

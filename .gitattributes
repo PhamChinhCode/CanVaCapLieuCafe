@@ -1,0 +1,2 @@
+# Giữ nguyên ký tự xuống dòng LF như khi tạo tệp, tránh cảnh báo CRLF trên Windows
+* text=auto eol=lf
